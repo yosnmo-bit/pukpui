@@ -500,14 +500,18 @@ const gfx = () => GFX[Opt.gfx];
 function setOpt(k, v) { Opt[k] = v; try { localStorage.setItem('pptt.opt', JSON.stringify({ gfx: Opt.gfx, fps: Opt.fps })); } catch (e) {} calm(); }
 /* ต่ำ/กลาง: ปิดภาพเคลื่อนไหวของปุ่มที่วนไม่หยุด เพราะบังคับให้จอวาดใหม่ตลอด */
 const calm = () => document.documentElement.classList.toggle('calm', Opt.gfx !== 'high'); calm();
-/* realme GT 7T: หน้าเมนูค้างและกระพริบ เครื่องอื่นไม่เป็น จึงใช้ภาพแบบเบาเฉพาะรุ่นนี้
-   ปิดแสงผสมสีกับภาพวนบนเมนู เริ่มที่กราฟิกต่ำ 30 FPS (ปรับเองทีหลังได้)
-   จำรุ่นไว้ในเครื่อง ครั้งต่อไปเบาตั้งแต่เริ่มโหลด  ถ้าจับรุ่นไม่ได้ เปิดลิงก์ที่ต่อท้าย ?lite=1 (ยกเลิกด้วย ?lite=0) */
-const Lite = { on: false, model: /\bRMX5085\b/i };
-function setLite(on) { Lite.on = on; document.documentElement.classList.toggle('lite', on); try { const was = localStorage.getItem('pptt.lite') === '1'; if (on && !was) { localStorage.setItem('pptt.lite', '1'); setOpt('gfx', 'low'); setOpt('fps', 30); if (typeof resize === 'function' && View0.set) resize(); } else if (!on) localStorage.removeItem('pptt.lite'); } catch (e) {} }
+/* realme GT 7T: ชิปกราฟิกล่มระหว่างวาด ภาพที่วาดไว้หายเป็นสีดำ จอกระพริบและค้าง เครื่องอื่นไม่เป็น
+   เฉพาะเครื่องที่เข้าโหมดนี้: ให้ซีพียูวาดภาพทั้งหมดแทน ปิดแสงผสมสีกับภาพวนบนเมนู เริ่มที่กราฟิกต่ำ 30 FPS (ปรับเองทีหลังได้)
+   จำไว้ในเครื่อง ครั้งต่อไปใช้ตั้งแต่เริ่มโหลด  ถ้าจับรุ่นไม่ได้ แต่ภาพล่มซ้ำ 2 ครั้งใน 1 นาที จะเปิดให้เอง
+   เปิดหรือปิดเองได้ด้วยลิงก์ที่ต่อท้าย ?lite=1 หรือ ?lite=0 */
+const Lite = { on: false, model: /\bRMX5085\b/i, made: 0 };
+{ const P = HTMLCanvasElement.prototype, get = P.getContext; P.getContext = function (t, o) { Lite.made++; return get.call(this, t, Lite.on && t === '2d' ? { willReadFrequently: true } : o); }; }
+function setLite(on) { Lite.on = on; document.documentElement.classList.toggle('lite', on); let kept = false; try { const was = localStorage.getItem('pptt.lite') === '1'; if (on && !was) { localStorage.setItem('pptt.lite', '1'); setOpt('gfx', 'low'); setOpt('fps', 30); } else if (!on) localStorage.removeItem('pptt.lite'); kept = localStorage.getItem('pptt.lite') === '1'; } catch (e) {}
+  /* มีภาพที่วาดด้วยชิปกราฟิกไปแล้ว ต้องเริ่มใหม่หนึ่งครั้ง */ if (on && kept && Lite.made) location.reload(); }
 (() => { const q = (location.search.match(/[?&]lite=([01])/) || [])[1]; let was = false; try { was = localStorage.getItem('pptt.lite') === '1'; } catch (e) {}
   if (q) return setLite(q === '1'); if (was || Lite.model.test(navigator.userAgent)) return setLite(true);
-  const d = navigator.userAgentData; if (d && d.getHighEntropyValues) d.getHighEntropyValues(['model']).then(v => { if (Lite.model.test(v.model || '')) setLite(true); }).catch(() => {}); })();
+  const d = navigator.userAgentData; if (d && d.getHighEntropyValues) d.getHighEntropyValues(['model']).then(v => { if (Lite.model.test(v.model || '')) setLite(true); }).catch(() => {});
+  if (/Android/.test(navigator.userAgent)) { const L = []; let last = 0; document.addEventListener('contextlost', () => { const n = performance.now(); if (document.visibilityState !== 'visible' || n - last < 1500) return; last = n; L.push(n); if (L.filter(k => n - k < 60000).length > 1) setLite(true); }, true); } })();
 </script>
 <script>
 /* =====================================================================
