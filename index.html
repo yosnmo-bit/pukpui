@@ -183,6 +183,7 @@ canvas{display:block}.sp{flex:1}
 #ask .chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.8rem}#ask .chips .btn{min-width:9rem}
 #ask .inp{margin-left:auto;margin-right:auto}#s-end .betp svg{width:2.2rem;height:2.2rem;flex:none}#s-end .betp{white-space:nowrap;display:inline-flex;align-items:center;gap:.6rem;padding:.4rem 1.6rem;font:italic 900 1.6rem/1.2 Kanit;color:#8a5a00}
 #s-end .win:has(.betp){gap:.55rem;top:5.4rem}#s-end .win:has(.betp) .big{font-size:4.4rem}#s-end .win:has(.betp) .coin{height:4.4rem;font-size:2.4rem}
+.lite .med i,.lite .med b{display:none}.lite *,.lite *::before,.lite *::after{animation-iteration-count:1!important}
 </style>
 </head>
 <body>
@@ -499,6 +500,14 @@ const gfx = () => GFX[Opt.gfx];
 function setOpt(k, v) { Opt[k] = v; try { localStorage.setItem('pptt.opt', JSON.stringify({ gfx: Opt.gfx, fps: Opt.fps })); } catch (e) {} calm(); }
 /* ต่ำ/กลาง: ปิดภาพเคลื่อนไหวของปุ่มที่วนไม่หยุด เพราะบังคับให้จอวาดใหม่ตลอด */
 const calm = () => document.documentElement.classList.toggle('calm', Opt.gfx !== 'high'); calm();
+/* realme GT 7T: หน้าเมนูค้างและกระพริบ เครื่องอื่นไม่เป็น จึงใช้ภาพแบบเบาเฉพาะรุ่นนี้
+   ปิดแสงผสมสีกับภาพวนบนเมนู เริ่มที่กราฟิกต่ำ 30 FPS (ปรับเองทีหลังได้)
+   จำรุ่นไว้ในเครื่อง ครั้งต่อไปเบาตั้งแต่เริ่มโหลด  ถ้าจับรุ่นไม่ได้ เปิดลิงก์ที่ต่อท้าย ?lite=1 (ยกเลิกด้วย ?lite=0) */
+const Lite = { on: false, model: /\bRMX5085\b/i };
+function setLite(on) { Lite.on = on; document.documentElement.classList.toggle('lite', on); try { const was = localStorage.getItem('pptt.lite') === '1'; if (on && !was) { localStorage.setItem('pptt.lite', '1'); setOpt('gfx', 'low'); setOpt('fps', 30); if (typeof resize === 'function' && View0.set) resize(); } else if (!on) localStorage.removeItem('pptt.lite'); } catch (e) {} }
+(() => { const q = (location.search.match(/[?&]lite=([01])/) || [])[1]; let was = false; try { was = localStorage.getItem('pptt.lite') === '1'; } catch (e) {}
+  if (q) return setLite(q === '1'); if (was || Lite.model.test(navigator.userAgent)) return setLite(true);
+  const d = navigator.userAgentData; if (d && d.getHighEntropyValues) d.getHighEntropyValues(['model']).then(v => { if (Lite.model.test(v.model || '')) setLite(true); }).catch(() => {}); })();
 </script>
 <script>
 /* =====================================================================
