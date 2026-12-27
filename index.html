@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="build" content="1798413169155">
 <title>ปุกปุยตูมตาม</title>
 <meta name="description" content="เกมยิงปืนใหญ่ผลัดตาบนมือถือแนวนอน สัตว์น่ารัก 10 ตัวขับรถปืนใหญ่ 15 คัน ปรับมุม แรง และเผื่อลม มี 8 แผนที่ ไอเทม 10 ชนิด ท่าไม้ตายประจำรถ ห้องออนไลน์ 2-6 คน เล่นกับบอทได้ ตู้กาชา และโหมดซ้อมยิงเป้านิ่ง แนวเกม turn-based artillery">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
@@ -2810,8 +2810,18 @@ Net.onAll = () => { if (cur === 's-home') feeds(); else if (cur === 's-clan') { 
 Net.onRank = () => { if (cur === 's-home') UI['s-home'](); };
 Net.onMail = n => { if (n && !Battle.on) { toast('มีจดหมายใหม่!', 'good'); SFX.join(); } if (cur === 's-home') mailDot(); else if (cur === 's-mail' || cur === 's-send') UI[cur](); };
 /* GM สั่งโหลดเกมใหม่: รอจบแข่ง ดูผล หรือสุ่มกาชาเสร็จก่อน แล้วดึงไฟล์ล่าสุดจากเว็บ ไม่ใช้ของที่เบราว์เซอร์จำไว้ */
-const Fresh = { on: false, going: false, free: () => !(Battle.on && Battle.online) && cur !== 's-end' && !$('load').className && !Gacha.spin && !$('ask').className };
+const Fresh = { on: false, going: false, auto: false, free: () => !(Battle.on && (Battle.online || Fresh.auto)) && !(Fresh.auto && ((cur === 's-top' && Topup.b) || (document.activeElement && document.activeElement.tagName === 'INPUT'))) && cur !== 's-end' && !$('load').className && !Gacha.spin && !$('ask').className };
 Net.onReload = () => { if (Fresh.on) return; Fresh.on = true; let n = 0; if (Battle.on && Battle.online) toast('มีเกมเวอร์ชันใหม่ จบเกมนี้แล้วจะโหลดให้เอง'); setInterval(async () => { if (Fresh.going) return; if (!Fresh.free()) { n = 0; return; } if (++n === 1) return toast('มีเกมเวอร์ชันใหม่ กำลังโหลด...', 'good'); if (n < 3) return; Fresh.going = true; try { await Promise.race([fetch(location.pathname, { cache: 'reload' }), new Promise(r => setTimeout(r, 6000))]); } catch (e) {} location.replace(location.pathname + '?v=' + Date.now()); }, 700); };
+/* อัปเดตเอง: อ่านเลขรุ่นจากต้นไฟล์บนเว็บเป็นระยะ (ไม่โหลดทั้งไฟล์) เจอรุ่นใหม่กว่าก็โหลดใหม่ให้ ไม่ตัดกลางเกมหรือตอนเติมเงิน */
+Object.assign(Fresh, {
+  build: +(document.querySelector('meta[name=build]') || {}).content || 0, at: 0, every: 90000,
+  async peek() { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { const r = await fetch(location.pathname + '?b=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-1023' }, signal: c.signal }); if (!r.ok || !r.body) return 0; const rd = r.body.getReader(), td = new TextDecoder(); let s = ''; while (s.length < 1024) { const { done, value } = await rd.read(); if (done) break; s += td.decode(value, { stream: true }); const m = /<meta name="build" content="(\d+)">/.exec(s); if (m) return +m[1]; } return 0; } catch (e) { return 0; } finally { clearTimeout(t); c.abort(); } },
+  async look() { if (Fresh.on || document.hidden || !Fresh.build || Date.now() - Fresh.at < Fresh.every * .9) return; Fresh.at = Date.now(); const b = await Fresh.peek(); if (b <= Fresh.build || Fresh.on) return;
+    /* โหลดแล้วยังได้ไฟล์เก่า (เว็บยังส่งของเดิม) รอ 10 นาทีค่อยลองใหม่ จะได้ไม่โหลดวน */
+    let q = {}; try { q = JSON.parse(sessionStorage.getItem('pptt.up')) || {}; } catch (e) {} if (q.b === b && Date.now() - q.t < 600000) return; try { sessionStorage.setItem('pptt.up', JSON.stringify({ b, t: Date.now() })); } catch (e) { return; }
+    Fresh.auto = true; Net.onReload(); }
+});
+if (Net.ok) { setTimeout(Fresh.look, 5000); setInterval(Fresh.look, Fresh.every); document.addEventListener('visibilitychange', () => { if (!document.hidden) Fresh.look(); }); }
 Net.onFriends = n => { if (n) { toast('มีคำขอเป็นเพื่อนใหม่'); SFX.join(); } if (cur === 's-home' && !n) return feeds(); if (cur === 's-home' || (cur === 's-friends' && document.activeElement.tagName !== 'INPUT')) UI[cur](); };
 let wasUp = false; Net.onLink = up => { if (!up && wasUp && Net.code) toast('เน็ตหลุด กำลังต่อใหม่...', 'bad'); if (up) wasUp = true; };
 
