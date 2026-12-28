@@ -340,6 +340,14 @@ canvas{display:block}.sp{flex:1}
 #profileLive canvas{width:3rem;height:3rem;background:#375786;border-radius:50%}
 #profileLive b{font-size:1.5rem;max-width:16rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:white}
 #profileLive:not([data-live="0"]):before{position:absolute;content:"";inset:0;background:radial-gradient(ellipse at 50% 50%,var(--live),transparent 50%);background-size:230% 165%;opacity:.55;animation:starWave 6s ease-in-out alternate infinite;z-index:-1}
+#s-tops .panel{display:flex;flex-direction:column;gap:.8rem}
+.auditTools,#tgn{display:flex;gap:.45rem;align-items:center}
+#tgn{flex:1}#tgn button,#tgSearch{font:600 1.25rem Kanit;border-radius:.8rem;background:#dde7fa;color:#29395d;height:3.6rem;flex:1;white-space:nowrap;padding:0 .35rem}#tgn .chosen{background:#254eb7;color:white}
+#tgSearch{flex:0 1 15rem;width:15rem;min-width:8rem;padding:0 .7rem;border:.12rem solid #91a8d1;background:white}
+#tgl{height:auto;min-height:0;flex:1}#tgHistory{display:contents}
+#tgl .row{min-height:5.2rem;padding:.6rem .85rem}#tgl .row[hidden]{display:none}#tgl .sp{min-width:0;overflow-wrap:anywhere}
+.auditBadge{font:700 1.18rem Kanit;padding:.45rem 1rem;border-radius:2rem;background:#ebeefa;color:#485573;white-space:nowrap}
+.auditBadge.pending{background:#ffecbc;color:#834100}.auditBadge.waiting{background:#daebff;color:#164da9}.auditBadge.paid{background:#cbf8e4;color:#036342}.auditNote{font:600 1.35rem Kanit;text-align:center;padding:1rem;color:#475474}
 </style>
 </head>
 <body>
@@ -388,7 +396,7 @@ canvas{display:block}.sp{flex:1}
   <section id="s-top" class="scr"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">เติมเงิน</span><span class="sp"></span><span class="pl coin" id="tpc"></span></div><div class="panel"><div class="pks" id="tpk"></div><div class="tpn" id="tpn"></div>
     <div class="tpp" id="tpp"><div class="ppay"><small>เบอร์พร้อมเพย์</small><b id="tpq"></b><button class="btn b" id="tps">คัดลอก</button></div><div class="tst"><div class="tp1"><b id="tpt"></b><span id="tpg"></span></div><p>1. คัดลอกเบอร์ไปโอนพร้อมเพย์ในแอปธนาคาร ให้ตรงยอด</p><p id="tpi"></p><input id="tpf" type="file" accept="image/*" hidden><div class="tp2" id="tpe"><label class="inp"><input id="tpm" type="time" aria-label="เวลาโอน"></label></div><div class="tp2"><button class="btn w" id="tpb">เปลี่ยนแพ็ก</button><button class="btn g" id="tpo">แจ้งโอนแล้ว</button></div></div></div>
     <div class="tpw" id="tpw"><h2>รอ GM ตรวจยอด</h2><b id="tpwt"></b><span id="tpws"></span><p>ตรวจแล้วเหรียญจะเข้ากล่องจดหมาย ปิดเกมไปก่อนได้</p><button class="btn sm w" id="tpx">ยกเลิกรายการ</button></div></div></section>
-  <section id="s-tops" class="scr"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">แจ้งเติมเงิน</span><span class="sp"></span><button class="btn sm" id="tga"></button></div><div class="panel"><div class="h3" id="tgn"></div><div class="list scroll" id="tgl"></div></div></section>
+  <section id="s-tops" class="scr"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">แจ้งเติมเงิน</span><span class="sp"></span><button class="btn sm" id="tga"></button></div><div class="panel"><div class="auditTools"><div id="tgn"></div><input id="tgSearch" placeholder="ค้นหาชื่อ / ID / ยอด" aria-label="ค้นหารายการเติมเงิน" autocomplete="off"></div><div class="list scroll" id="tgl"></div></div></section>
   <section id="s-send" class="scr"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">ส่งจดหมาย</span></div><div class="panel"><div class="cols"><div style="flex:0 0 28rem"><div class="seg" id="mtab"></div><label class="inp"><input id="mamt" maxlength="9" inputmode="numeric" placeholder="ให้คนละเท่าไหร่" autocomplete="off"></label><button class="btn y" id="mgo" style="width:100%;margin-top:.8rem"></button><p class="sub" style="margin-top:.6rem">รับได้บัญชีละ 1 ครั้งต่อฉบับ</p></div><div><div class="h3" id="mtt">ส่งไปแล้ว</div><div class="list scroll" id="msl"></div></div></div></div></section>
 
   <section id="s-rate" class="scr"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">เรทตู้กาชา</span></div><div class="panel"><div class="list" id="rtl"></div><p class="sub" style="margin-top:.8rem">เปลี่ยนแล้วมีผลทันทีทุกเครื่อง และหน้าตู้จะแสดงเรทใหม่ให้ผู้เล่นเห็น ตู้รถกับตู้สกิน แต้มครบ 100 ยังได้ของแน่นอนเหมือนเดิม</p></div></section>
@@ -2689,7 +2697,7 @@ const Net = (() => {
     D.onValue(R('.info/serverTimeOffset'), s => { z.skew = s.val() || 0; }); D.onValue(R('.info/connected'), s => { z.up = s.val() === true; if (z.up) online(); z.onLink && z.onLink(z.up); });
     U.onAuthStateChanged(auth, async u => { if (!u) { z.uid = null; z.me = null; return cb(null); } z.uid = u.uid; z.born = Date.parse((u.metadata || {}).creationTime) || 0; z.gname = u.displayName || ''; try { const s = await D.get(R('users/' + u.uid)); z.me = s.val(); if (z.me && z.me.n) watchMe(); cb(z.me && z.me.n ? z.me : { fresh: true }); } catch (e) { cb(null, 'db', e); } }); };
   z.signIn = async () => { const p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); await U.signInWithPopup(auth, p); };
-  z.signOut = async () => { await z.leave(); z.watchLobby(false); z.watchAll(false); z.all = {}; z.sent = {}; offs.forEach(f => f()); offs = []; friendOffs.forEach(f => f()); friendOffs = []; /* ล้างของบัญชีเดิมให้หมด บัญชีถัดไปจะได้ไม่เห็นเพื่อนหรือสถานะค้าง */ Object.values(pubOffs).forEach(f => f()); pubOffs = {}; z.friends = {}; z.reqs = {}; z.pub = {}; z.clans = {}; z.clanof = {}; z.cinv = {}; z.cSent = {}; z.mails = {}; z.mailed = {}; z.slipUrl = ''; z.rates = {}; z.top1 = null; z.tops = {}; if (topOff) topOff(); topOff = null; z.rk = null; z.prize = null; if (z.uid) { const p = R('pub/' + z.uid); await Promise.race([Promise.all([D.update(p, { on: false, room: null }), D.onDisconnect(p).cancel()]).catch(() => {}), new Promise(r => setTimeout(r, 3000))]); } z.gm = false; await U.signOut(auth); };
+  z.signOut = async () => { z.closeAudit?.(); await z.leave(); z.watchLobby(false); z.watchAll(false); z.all = {}; z.sent = {}; offs.forEach(f => f()); offs = []; friendOffs.forEach(f => f()); friendOffs = []; /* ล้างของบัญชีเดิมให้หมด บัญชีถัดไปจะได้ไม่เห็นเพื่อนหรือสถานะค้าง */ Object.values(pubOffs).forEach(f => f()); pubOffs = {}; z.friends = {}; z.reqs = {}; z.pub = {}; z.clans = {}; z.clanof = {}; z.cinv = {}; z.cSent = {}; z.mails = {}; z.mailed = {}; z.slipUrl = ''; z.rates = {}; z.top1 = null; z.tops = {}; if (topOff) topOff(); topOff = null; z.rk = null; z.prize = null; if (z.uid) { const p = R('pub/' + z.uid); await Promise.race([Promise.all([D.update(p, { on: false, room: null }), D.onDisconnect(p).cancel()]).catch(() => {}), new Promise(r => setTimeout(r, 3000))]); } z.gm = false; await U.signOut(auth); };
 
   /* ---------- โปรไฟล์ ---------- */
   const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => ABC[v % ABC.length]).join('');
@@ -2754,6 +2762,40 @@ const Net = (() => {
   z.dropMail = id => D.remove(R('mail/' + id));
   z.openMail = async id => { const c = z.mails[id].c; await D.update(R(), { [`mailed/${z.uid}/${id}`]: true, [`users/${z.uid}/mail`]: id, [`users/${z.uid}/coin`]: D.increment(c) }); return c; };
   /* เติมเงิน: แจ้งได้ทีละ 1 รายการ s: 0 รอตรวจ 2 ไม่พบยอด  อนุมัติ = เขียนเครดิตและลบรายการในคำสั่งเดียว กดซ้ำจึงไม่ได้เพิ่ม */
+  let audit=null;
+  z.closeAudit=()=>{
+    const a=audit;audit=null;z.audit=null;if(!a)return;
+    clearTimeout(a.timer);a.off?.();a.stops.forEach(stop=>stop());a.stops.clear()
+  };
+  z.openAudit=()=>{
+    if(!z.gm||audit)return;
+    const a=audit=z.audit={rows:[],names:new Map(),state:new Map(),stops:new Map(),tab:'all',loading:true,failed:false};
+    const active=()=>audit===a&&z.gm;
+    const repaint=()=>{if(!active()||a.timer)return;a.timer=setTimeout(()=>{a.timer=null;if(active())z.onAudit?.()},60)};
+    a.off=D.onValue(R('credit'),snap=>{
+      if(!active())return;
+      a.loading=false;a.failed=false;const rows=[],keys=new Set();
+      for(const [uid,items] of Object.entries(snap.val()||{})){
+        if(!a.names.has(uid)){
+          a.names.set(uid,null);
+          D.get(R('pub/'+uid)).then(p=>{if(active()){a.names.set(uid,p.val());repaint()}}).catch(()=>{})
+        }
+        for(const [id,q] of Object.entries(items)){
+          const key=uid+'/'+id;keys.add(key);rows.push({uid,id,key,q});
+          if(a.state.has(key))continue;
+          a.state.set(key,'checking');
+          const update=status=>{
+            if(!active()||!a.state.has(key))return;
+            a.state.set(key,status);repaint();
+            if(status==='paid')Promise.resolve().then(()=>{a.stops.get(key)?.();a.stops.delete(key)})
+          };
+          a.stops.set(key,D.onValue(R('mailed/'+key),s=>update(s.val()===true?'paid':'waiting'),()=>update('error')))
+        }
+      }
+      for(const k of a.state.keys())if(!keys.has(k)){a.stops.get(k)?.();a.stops.delete(k);a.state.delete(k)}
+      a.rows=rows.sort((a,b)=>b.q.at-a.q.at);repaint()
+    },()=>{if(active()){a.failed=true;a.loading=false;a.rows=[];repaint()}})
+  };
   let topOff = null; z.top1 = null; z.tops = {};
   z.topList = () => Object.keys(z.tops).filter(u => !z.tops[u].s).sort((a, b) => z.tops[a].at - z.tops[b].at);
   z.askTop = (b, t) => D.set(R('topup/' + z.uid), { b, t, n: z.me.n, s: 0, at: D.serverTimestamp() });
@@ -3177,7 +3219,7 @@ function bossSeal(F,e){
  })
 }
 
-function go(id, noPush) { if (cur && !noPush && cur !== id) prev.push(cur); if (id === 's-home' || id === 's-login') prev = []; document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); LIVE.forEach(q => { if (!q.c.isConnected) LIVE.delete(q); }); cur = id; Net.watchLobby(id === 's-home'); crowdWatch(); Menu.kind = id; Menu.ch = Me().ch; Menu.pt = Me().pt; Menu.of = Me().of; if (id !== 's-shop' && id !== 's-up') Menu.car = Me().car; if (UI[id]) UI[id](); if (id !== 'hud' && id !== 's-end') SFX.play('menu'); LIVE.forEach(q => q.fit()); }
+function go(id, noPush) { if(cur==='s-tops'&&id!==cur){Net.closeAudit?.();$('tgl').replaceChildren();$('tgn').replaceChildren();$('tgSearch').value=''} if (cur && !noPush && cur !== id) prev.push(cur); if (id === 's-home' || id === 's-login') prev = []; document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); LIVE.forEach(q => { if (!q.c.isConnected) LIVE.delete(q); }); cur = id; Net.watchLobby(id === 's-home'); crowdWatch(); Menu.kind = id; Menu.ch = Me().ch; Menu.pt = Me().pt; Menu.of = Me().of; if (id !== 's-shop' && id !== 's-up') Menu.car = Me().car; if (UI[id]) UI[id](); if (id !== 'hud' && id !== 's-end') SFX.play('menu'); LIVE.forEach(q => q.fit()); }
 const back = () => { SFX.back(); if (Net.code && cur !== 's-room') { prev = []; return go('s-room', true); } go(prev.pop() || 's-home', true); };
 
 /* ออกจากบัญชี: ใช้ร่วมกันทั้งหน้าโปรไฟล์และหน้าตั้งค่า */
@@ -3518,6 +3560,34 @@ var PAYNO = '0979197823';
 /* =====================================================================
    เติมเงิน: เลือกแพ็ก > โอนเข้าพร้อมเพย์ > กรอกเวลาโอน > GM เทียบยอดในแอปธนาคารแล้วอนุมัติ > เหรียญเข้ากล่องจดหมาย
    ===================================================================== */
+function drawTopHistory(){
+ if(cur!=='s-tops'||!Net.gm||!Net.audit)return
+ const a=Net.audit, box=$('tgl'), tabs=$('tgn'), search=$('tgSearch'), term=search.value.trim().toLowerCase()
+ const match=(...v)=>!term||v.join(' ').toLowerCase().includes(term)
+ const pending=Net.topList().filter(u=>match(u,Net.tops[u].n,Net.tops[u].b))
+ const rows=a.rows.filter(({uid,id,q})=>{const p=a.names.get(uid);return match(uid,id,p?.id,p?.n,q.b)})
+ const counts={all:pending.length+rows.length,pending:pending.length,paid:0,waiting:0}
+ rows.forEach(r=>{const k=a.state.get(r.key);if(k==='paid'||k==='waiting')counts[k]++})
+ const labels={all:'ทั้งหมด',pending:'รอดำเนินการ',waiting:'รอผู้เล่นกดรับ',paid:'ได้รับเงินแล้ว'}
+ tabs.replaceChildren(...Object.keys(labels).map(k=>{const b=h('button',a.tab===k?'chosen':'',labels[k]+' ('+counts[k]+')');b.onclick=()=>{a.tab=k;box.scrollTop=0;drawTopHistory()};return b}))
+ const old=box.scrollTop,items=[]
+ for(const e of box.querySelectorAll('[data-u]'))e.hidden=!(pending.includes(e.dataset.u)&&(a.tab==='pending'||a.tab==='all'))
+ const note=(msg)=>items.push(h('div','auditNote',msg))
+ if(a.failed)note('อ่านประวัติไม่ได้ โปรดตรวจสอบสิทธิ์ GM และ Firebase Rules')
+ else if(a.loading)note('กำลังโหลดประวัติ…')
+ else if(rows.some(r=>a.state.get(r.key)==='error'))note('ตรวจสอบการรับเงินบางรายการไม่ได้ โปรดตรวจสอบ Firebase Rules')
+ else if(rows.some(r=>a.state.get(r.key)==='checking'))note('กำลังตรวจสอบการรับเงิน…')
+ for(const {uid,id,key,q} of rows){
+   const k=a.state.get(key)
+   if(a.tab!=='all'&&a.tab!==k)continue
+   const p=a.names.get(uid),e=h('div','row'),t=h('span','sp')
+   t.append(h('b','',(p?.n||uid)+(p?.id?'  •  ID '+p.id:'')+'  ·  '+q.b+' บาท'),h('small','',money(q.c)+' เหรียญ  •  ส่งเข้าจดหมาย '+when(q.at)+(q.r?'  •  สลิปอัตโนมัติ':'')+'  •  '+id))
+   e.append(t,h('span','auditBadge '+k,labels[k]||(k==='checking'?'กำลังตรวจสอบ':'ตรวจสอบไม่ได้')));items.push(e)
+ }
+ if(!items.length&&!box.querySelector('[data-u]:not([hidden])'))note('ไม่มีรายการในหมวดนี้')
+ $('tgHistory').replaceChildren(...items);box.scrollTop=old
+}
+Net.onAudit=drawTopHistory;
 const Topup = { b: 0, m: false };
 /* รายการที่ GM อนุมัติเอง จดวัน เวลา ยอดไว้ สลิปใบเดียวกันจะส่งตรวจอัตโนมัติซ้ำไม่ได้ (เวลาไทย ถ้าเวลาโอนยังมาไม่ถึง = เมื่อวาน) */
 const usedKey = (q, now) => /* now = เวลาที่แจ้ง */ { const [H, M] = q.t.split(':').map(Number), d0 = Math.floor((now + 25200000) / 86400000) * 86400000, at = d0 + (H * 60 + M) * 60000, d = new Date(at > now + 25200000 + 600000 ? d0 - 86400000 : d0); return `${d.toISOString().slice(0, 10).replace(/-/g, '')}-${q.t.replace(':', '')}-${q.b}`; };
@@ -3552,9 +3622,9 @@ Object.assign(UI, {
     if (Topup.b) { const b = Topup.b, auto = !!Net.slipUrl && !Topup.m; $('tpi').textContent = auto ? '2. แนบรูปสลิป เหรียญเข้าทันทีเมื่อตรวจผ่าน' : '2. ใส่เวลาโอนตามในสลิป'; $('tpe').style.display = auto ? 'none' : ''; $('tpo').textContent = auto ? 'แนบสลิป' : 'แจ้งโอนแล้ว'; $('tpf').onchange = () => { const f = $('tpf').files[0]; $('tpf').value = ''; if (f) slipGo(f); }; $('tpq').textContent = PAYNO.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'); $('tpt').textContent = `${b} บาท`; $('tpg').textContent = `ได้ ${money(PACKS[b])} เหรียญ`; $('tps').onclick = () => { SFX.click(); copy(PAYNO, 'คัดลอกเบอร์พร้อมเพย์แล้ว'); }; $('tpb').onclick = () => { SFX.click(); Topup.b = 0; UI['s-top'](); }; $('tpo').onclick = async () => { SFX.click(); if (auto) return $('tpf').click(); const t = $('tpm').value.slice(0, 5); if (!/^[0-2]\d:[0-5]\d$/.test(t)) return toast('ใส่เวลาโอนตามในสลิปก่อน', 'bad'); if (!await ask(`โอน ${b} บาท เวลา ${t} น. แล้ว?`, 'แจ้งได้ทีละรายการ GM จะเทียบกับยอดเงินเข้าก่อนให้เหรียญ', [['ยังไม่โอน', false], ['โอนแล้ว', true, 'g']])) return; const r = await safe(async () => { await Net.askTop(b, t); return true; }, 'แจ้งไม่สำเร็จ ลองใหม่อีกครั้ง'); if (r) { SFX.buy(); Topup.b = 0; $('tpm').value = ''; toast('แจ้งโอนแล้ว รอ GM ตรวจ', 'good'); if (cur === 's-top') UI['s-top'](); } }; return; }
     $('tpn').textContent = q && q.s === 2 ? `รายการ ${q.b} บาท เวลา ${q.t} น. ไม่ผ่าน GM ไม่พบยอดเงินเข้า ถ้าโอนแล้วให้แจ้งใหม่โดยตรวจเวลาอีกครั้ง` : open && Net.slipUrl ? 'โอนเข้าพร้อมเพย์ แนบสลิป แล้วเหรียญเข้าทันที' : open ? 'โอนเข้าพร้อมเพย์ GM ตรวจยอดแล้วเหรียญจะเข้ากล่องจดหมาย' : 'ยังไม่เปิดให้เติมเงิน'; $('tpn').className = 'tpn' + (q && q.s === 2 ? ' no' : '');
     box.replaceChildren(...PACK_IDS.map((b, i) => { const e = h('button', 'pk' + (i === PACK_IDS.length - 1 ? ' top' : '')), n = packBonus(b), a = h('span', 'am'); put2(a, ic('coin'), money(PACKS[b])); e.append(a, h('small', '', n ? `โบนัส +${n}%` : 'แพ็กเริ่มต้น'), h('b', '', `${b} บาท`)); e.disabled = !open; e.onclick = () => { SFX.click(); Topup.b = b; Topup.m = false; UI['s-top'](); }; return e; })); },
-  's-tops'() { if (!Net.gm) return go('s-home'); const L = Net.topList(), box = $('tgl'), A = $('tga'); A.textContent = Net.slipUrl ? 'ตรวจสลิปอัตโนมัติ: เปิด' : 'ตรวจสลิปอัตโนมัติ: ปิด'; A.className = 'btn sm ' + (Net.slipUrl ? 'g' : 'w'); A.onclick = slipSet; $('tgn').textContent = `รอตรวจ (${L.length})`; if (!L.length) return box.replaceChildren(h('div', 'empty', 'ยังไม่มีรายการแจ้งโอน')); box.replaceChildren(...L.map(u => { const q = Net.tops[u], e = h('div', 'row'), t = h('span', 'sp'), y = h('button', 'btn sm g', 'อนุมัติ'), n = h('button', 'btn sm w', 'ไม่พบยอด'); t.append(h('b', '', `${q.b} บาท โอนเวลา ${q.t} น.`), h('small', '', `${q.n} แจ้งเมื่อ ${when(q.at)} ได้ ${money(PACKS[q.b] || 0)}`)); const act = (title, text, lab, cl, fn, done) => async () => { SFX.click(); if (!await ask(title, text, [['ยังก่อน', false], [lab, true, cl]])) return; y.disabled = n.disabled = true; const r = await safe(async () => { await fn(); return true; }, 'ทำรายการไม่สำเร็จ รายการอาจถูกยกเลิกไปแล้ว'); if (r) { SFX.buy(); toast(done, 'good'); } if (cur === 's-tops') UI['s-tops'](); }; y.onclick = act(`เห็นเงินเข้า ${q.b} บาท แล้ว?`, `${q.n} จะได้ ${money(PACKS[q.b] || 0)} ทางจดหมาย เรียกคืนไม่ได้`, 'อนุมัติ', 'g', () => Net.okTop(u, q), 'อนุมัติแล้ว ส่งเหรียญเข้าจดหมาย'); n.onclick = act('ไม่พบยอดเงินเข้า?', `${q.n} จะเห็นว่ารายการไม่ผ่าน และแจ้งใหม่ได้`, 'ไม่พบยอด', '', () => Net.noTop(u), 'แจ้งผู้เล่นแล้ว'); e.append(t, n, y); e.dataset.u = u; return e; }));
+  's-tops'() { if (!Net.gm) return go('s-home'); const L = Net.topList(), box = $('tgl'), A = $('tga'); A.textContent = Net.slipUrl ? 'ตรวจสลิปอัตโนมัติ: เปิด' : 'ตรวจสลิปอัตโนมัติ: ปิด'; A.className = 'btn sm ' + (Net.slipUrl ? 'g' : 'w'); A.onclick = slipSet; Net.openAudit();$('tgSearch').oninput=()=>{box.scrollTop=0;drawTopHistory()};const savedScroll=box.scrollTop; box.replaceChildren(...L.map(u => { const q = Net.tops[u], e = h('div', 'row'), t = h('span', 'sp'), y = h('button', 'btn sm g', 'อนุมัติ'), n = h('button', 'btn sm w', 'ไม่พบยอด'); t.append(h('b', '', `${q.b} บาท โอนเวลา ${q.t} น.`), h('small', '', `${q.n} แจ้งเมื่อ ${when(q.at)} ได้ ${money(PACKS[q.b] || 0)}`)); const act = (title, text, lab, cl, fn, done) => async () => { SFX.click(); if (!await ask(title, text, [['ยังก่อน', false], [lab, true, cl]])) return; y.disabled = n.disabled = true; const r = await safe(async () => { await fn(); return true; }, 'ทำรายการไม่สำเร็จ รายการอาจถูกยกเลิกไปแล้ว'); if (r) { SFX.buy(); toast(done, 'good'); } if (cur === 's-tops') UI['s-tops'](); }; y.onclick = act(`เห็นเงินเข้า ${q.b} บาท แล้ว?`, `${q.n} จะได้ ${money(PACKS[q.b] || 0)} ทางจดหมาย เรียกคืนไม่ได้`, 'อนุมัติ', 'g', () => Net.okTop(u, q), 'อนุมัติแล้ว ส่งเหรียญเข้าจดหมาย'); n.onclick = act('ไม่พบยอดเงินเข้า?', `${q.n} จะเห็นว่ารายการไม่ผ่าน และแจ้งใหม่ได้`, 'ไม่พบยอด', '', () => Net.noTop(u), 'แจ้งผู้เล่นแล้ว'); e.append(t,h('span','auditBadge pending','รอดำเนินการ'),n,y); e.dataset.u=u;return e;}));const history=h('div','');history.id='tgHistory';box.append(history);drawTopHistory();box.scrollTop=savedScroll;if(!L.length)return;
     /* เตือนถ้ายอดและเวลานี้เติมอัตโนมัติไปแล้ว จะได้ไม่ให้ซ้ำ */
-    Net.slipsUsed().then(S => { const V = Object.values(S); [...box.children].forEach(e => { const q = Net.tops[e.dataset.u]; if (q && !e.querySelector('.dupe') && V.some(s => s.b === q.b && s.t === q.t && Math.abs(s.at - q.at) < 172800000)) e.querySelector('.sp').append(h('small', 'dupe', 'ระวัง: ยอดและเวลานี้ได้เหรียญอัตโนมัติไปแล้ว')); }); }).catch(() => {}); }
+    Net.slipsUsed().then(S => { const V = Object.values(S); [...box.querySelectorAll('[data-u]')].forEach(e => { const q = Net.tops[e.dataset.u]; if (q && !e.querySelector('.dupe') && V.some(s => s.b === q.b && s.t === q.t && Math.abs(s.at - q.at) < 172800000)) e.querySelector('.sp').append(h('small', 'dupe', 'ระวัง: ยอดและเวลานี้ได้เหรียญอัตโนมัติไปแล้ว')); }); }).catch(() => {}); }
 });
 </script>
 <script>
