@@ -554,7 +554,7 @@ const tierOf = p => { let i = 0; TIERS.forEach((t, k) => { if (p >= t.p) i = k; 
 const RANK_WIN = 25, RANK_LOSE = -15, RANK_QUIT = -20, RANK_MAX = 35;   // RANK_MAX = ได้มากสุดต่อเกม ใช้ในกฎฐานข้อมูล
 /* ที่ 1 ได้ +25 (คนจริงเยอะได้เพิ่มคนละ 2) ที่โหล่ -15 ตรงกลางไล่ตามอันดับ โหมดทีมดูแค่แพ้ชนะ */
 function rankEligible(units) { return units.length >= 2 && units.every(q => !isBot(q.u)); }
-function rankDelta(S, R, r) { const n = S.units.length, real = S.units.filter(u => !isBot(u.u)).length; if (S.kind==='chaos'||S.kind==='raid'||!rankEligible(S.units) || S.practice) return null; const top = Math.min(RANK_MAX,RANK_WIN + 2 * (real - 2)); if (S.units[r.i].quit) return RANK_QUIT; if (!R[0].won) return 0; if (S.mode === 'team') return r.won ? top : RANK_LOSE; return Math.round(top + (RANK_LOSE - top) * (r.rank - 1) / (n - 1)); }
+function rankDelta(S, R, r) { const n = S.units.length, real = S.units.filter(u => !isBot(u.u)).length; if (S.kind==='raid'||!rankEligible(S.units) || S.practice) return null; const top = Math.min(RANK_MAX,RANK_WIN + 2 * (real - 2)); if (S.units[r.i].quit) return RANK_QUIT; if (!R[0].won) return 0; if (S.mode === 'team') return r.won ? top : RANK_LOSE; return Math.round(top + (RANK_LOSE - top) * (r.rank - 1) / (n - 1)); }
 
 /* ---------- ฉายา: ได้จากสถิติสะสม s = ตัวนับ, need = ถึงเท่าไหร่ ----------
    k ฆ่า, u ไม้ตาย, f ยิงโดนไกลสุด, d ดาเมจรวม, x ส่งตกแผนที่, b ฆ่าได้มากสุดในเกมเดียว, c ชนะตอนเลือดเหลือน้อย, o เปิดกล่อง */
@@ -2905,7 +2905,7 @@ function modeMenu(){
  const box=$('modeDeck');box.hidden=false
  box.innerHTML='<header><button class="btn sm k" id="modeBack">กลับ</button><strong>เลือกโหมดการเล่น</strong><button class="btn sm y" id="beastShop">แลกสกินบอส</button></header><main></main>'
  $('modeBack').onclick=()=>{box.hidden=true;back()};$('beastShop').onclick=()=>beastMenu(true)
- ;[['normal','โหมดปกติ','เดี่ยว • ทีม • สุ่มทีม','2–10 คน'],['bet','โหมดเดิมพัน','เลือกเงินเดิมพันในห้อง','2–6 คน'],['chaos','สุ่มมหาปั่น','สุ่มกติกาใหม่ทุกรอบ','2–10 คน  /  ไม่คิดแรงค์'],['raid','ล่าบอส','ร่วมมือสู้บอส เก็บเศษสกิน','2–10 คน  /  ไม่คิดแรงค์']].forEach(([id,name,desc,count],i)=>{
+ ;[['normal','โหมดปกติ','เดี่ยว • ทีม • สุ่มทีม','2–10 คน'],['bet','โหมดเดิมพัน','เลือกเงินเดิมพันในห้อง','2–6 คน'],['chaos','สุ่มมหาปั่น','สุ่มกติกาใหม่ทุกรอบ','2–10 คน • แรงค์เฉพาะคนล้วน'],['raid','ล่าบอส','ร่วมมือสู้บอส เก็บเศษสกิน','2–10 คน  /  ไม่คิดแรงค์']].forEach(([id,name,desc,count],i)=>{
  const el=h('button','modeTile');el.style.backgroundPosition=(100*i/3)+'% center';el.style.setProperty('--mc',['#76ecff','#ffdc63','#edafff','#ff9669'][i])
  el.innerHTML='<small>'+count+'</small><b>'+name+'</b><span>'+desc+'</span>'
  el.onclick=()=>{SFX.click();if(!Net.ok&&id==='bet')return toast('เดิมพันได้เฉพาะห้องออนไลน์','bad');roomKind=id;if(id==='raid')return beastMenu(false);setKind()}
@@ -3357,7 +3357,7 @@ const Battle = { on: false, last: null,
   grab() { const I = this.I; if (!I) return; const u = this.S.units[this.me], act = { k: 's', u: this.m.units[this.me].u, mv: I.mv, d: I.u.dir, a: I.ang, p: 0, s: 0 }; if (!I.fx && I.item === 'fuel' && I.used > fuelOf(I.u, null)) act.i = 'fuel'; this.keep = { turn: this.S.turn, item: act.i ? null : I.item, w: I.w, s: I.s }; this.lastAng = I.ang; this.pendTurn = this.S.turn; SFX.pop(); this.input(false, true); this.send(act); },
   send(act) { if (!this.online) { this.log[this.n] = act; this.pump(); return; } this.pend = act; this.pendTurn = this.S.turn; const n = this.n, id = this.m.id; if (this.sent === n) return; this.sent = n; Net.push(id, n, act).then(ok => { if (!ok && this.last === id && this.n === n && !this.log[n]) { this.sent = -1; setTimeout(() => { if (this.on && this.n === n && this.pend === act && !this.busy) this.send(act); }, 1200); } }); },
   force(k, uid) { if(this.o.trial)return this.send({k,u:uid});if (this.sent === this.n) return; const n = this.n, id = this.m.id; this.sent = n; Net.push(id, n, { k, u: uid }).then(ok => { if (!ok && this.n === n) this.sent = -1; }); },
-  ranked() { return this.online && this.S.kind!=='chaos' && this.S.kind!=='raid' && !this.S.practice && rankEligible(this.m.units); },
+  ranked() { return this.online && this.S.kind!=='raid' && !this.S.practice && rankEligible(this.m.units); },
   async quit() { if (this.online && !this.over && this.m.bet) Net.betVote(this.m.bet.id, this.m.bet.sl[Net.uid], 'x').catch(() => {}); const w = this.online && !this.over && this.me >= 0 && this.S.units[this.me].hp > 0; if (w) { if (this.ranked()) Net.fled(this.m.id, RANK_QUIT).catch(() => {}); let n = this.n; for (let i = 0; i < 6; i++) { while (this.log[n]) n++; if (await Net.push(this.m.id, n, { k: 'q', u: this.m.units[this.me].u })) break; n++; } } this.stop(); if (this.online) await Net.leave(); go(Net.me ? 's-home' : 's-login'); },
   onAim(a) { if (!this.on || this.busy || !V || !V.S) return; const S = this.S, i = S.cur; if (i === this.me || S.units[i].u !== a.u || a.n !== S.turn) return; this.seen = performance.now(); const v = V.U[i]; v.gx = a.x; v.gy = a.y; v.dir = a.d; v.ga = a.a; },
   /* ตาของบอท: เครื่องของคนแรกที่ออนไลน์คิดและส่งให้ ถ้าเครื่องนั้นเงียบ คนถัดไปรับช่วง */
