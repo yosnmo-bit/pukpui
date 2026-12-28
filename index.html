@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="build" content="1798426904744">
+<meta charset="utf-8"><meta name="build" content="1798457301000">
 <title>ปุกปุยตูมตาม</title>
 <meta name="description" content="เกมยิงปืนใหญ่ผลัดตาบนมือถือแนวนอน สัตว์น่ารัก 10 ตัวขับรถปืนใหญ่ 15 คัน ปรับมุม แรง และเผื่อลม มี 8 แผนที่ ไอเทม 10 ชนิด ท่าไม้ตายประจำรถ ห้องออนไลน์ 2-10 คน เล่นกับบอทได้ ตู้กาชา และโหมดซ้อมยิงเป้านิ่ง แนวเกม turn-based artillery">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#271330">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="./manifest.json?v=1228b"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,700;1,700;1,800;1,900&display=swap">
 <style>
 /* 1rem = 10px บนจอสูง 360px แล้วขยายตามจอ (ตั้งค่าใน ui.js) */
 :root{--ink:#271330;--red:#ff2e43;--yel:#ffd21f;--org:#ff8a1c;--blu:#2457ff;--cyn:#12b9e6;--grn:#26b34a;--pnk:#ff4f9a;--vio:#8a3ff0;--pap:#fffdf6;--mut:#7a6a86}
@@ -404,6 +404,20 @@ canvas{display:block}.sp{flex:1}
 </style>
 </head>
 <body>
+<div id="bpBoot" style="position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at top,#304889,#0a0e29);color:white;font:18px sans-serif">
+<strong style="font-size:26px;color:#ffe490">ปุกปุยตูมตาม</strong>
+<p id="bpState" role="status">กำลังเปิดเกม…</p>
+<button hidden id="bpRetry" style="padding:12px;background:#ffda61;color:#151834;border-radius:14px;font:bold 18px sans-serif">โหลดเกมใหม่</button></div>
+<script>
+window.bpLaunch=(()=>{
+ const box=document.getElementById('bpBoot'),btn=document.getElementById('bpRetry'),label=document.getElementById('bpState');
+ let failed='';
+ function show(msg){label.textContent=msg;btn.hidden=false}
+ btn.onclick=()=>{const u=new URL('./index.html',location.href);u.hash=location.hash;u.searchParams.set('retry',Date.now());location.replace(u.href)};
+ const timer=setTimeout(()=>show(failed||'โหลดนานกว่าปกติ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'),15000);
+ return {error(file){failed='โหลด '+file+' ไม่สำเร็จ';show(failed)},done(){clearTimeout(timer);box.remove()}};
+})();
+</script>
 <div id="app">
   <canvas id="stage"></canvas>
 
@@ -1238,7 +1252,7 @@ function ranking(S) { const won = u => S.over && (S.mode === 'team' ? S.over.t =
 /* ลายเซ็นสถานะ ใช้เทียบว่าทุกเครื่องคำนวณตรงกัน */
 function stateHash(S) { let h = 2166136261; const f = n => { h = Math.imul(h ^ (n | 0), 16777619); }; S.units.forEach(u => { f(u.x); f(u.y); f(u.hp); f(Math.floor(u.ult * 100)); f(u.poison); f(u.freeze); f(u.shield); f(u.armor); f(u.ae); f(u.stun); f(u.ghost); f(u.ice); f(u.hex); f(u.reb); f(u.rbu); f(u.fu); f(u.fx); f(u.wp); }); S.box.forEach(b => { f(b.x); f(b.y); f(b.id); }); f(S.turn); f(S.cur); f(S.wind); let c = 0; for (let i = 0; i < S.mask.length; i++) c = (Math.imul(c, 31) + S.mask[i]) | 0; f(c); return (h >>> 0).toString(36); }
 </script>
-<script src="bp-art-1291689.js"></script>
+<script src="./bp-art-1291689.js?v=1228b" onerror="bpLaunch.error('bp-art-1291689.js')" ></script>
 <script>
 /* =====================================================================
    บอท: คิดทีละนิดในแต่ละเฟรม เครื่องจะได้ไม่สะดุด
@@ -3110,7 +3124,7 @@ const RKPX = 96, RKFR = 14;
 function rankFrame(t, n) { const a = RKART[t]; if (a.fr[n]) return a.fr[n]; if (!a.im.complete || !a.im.naturalWidth) return null; const c = document.createElement('canvas'), k = c.getContext('2d'), S = RKPX; c.width = c.height = S; k.imageSmoothingQuality = 'high'; k.drawImage(a.im, 0, 0, S, S); if (n) { const u = (n / RKFR * 2.2 - 1.1) * a.w / 100 * S, x = a.p[0] / 100 * S + u, y = a.p[1] / 100 * S; k.globalCompositeOperation = 'source-atop'; k.translate(x, y); k.rotate(.42); const g = k.createLinearGradient(-9, 0, 9, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.55, `rgba(255,255,255,${.6 + t * .07})`); g.addColorStop(1, 'rgba(255,255,255,0)'); k.fillStyle = g; k.fillRect(-9, -S, 18, S * 2); } return a.fr[n] = c; }
 function drawRank(c, t, x, y, s, T) { const a = RKART[t], q = ((T + t * .47) % 3.6) / 1.44, f = rankFrame(t, q < 1 ? Math.floor(q * RKFR) : 0); if (!f) return; const w = s * a.z; c.drawImage(f, x - w / 2, y - w / 2, w, w); for (let j = 2; j < Math.min(a.p.length, 8); j += 2) { const v = ((T + t * .47 + j * .31) % 2.6) / 2.6; if (v > .45) continue; const r = Math.sin(v / .45 * Math.PI) * s * (.13 + t * .012); if (r < .3) continue; c.fillStyle = '#fff'; c.beginPath(); starP(x + (a.p[j] / 100 - .5) * w, y + (a.p[j + 1] / 100 - .5) * w, r, 4, .24)(c); c.fill(); } }
 </script>
-<script src="bp-art-6732880.js"></script>
+<script src="./bp-art-6732880.js?v=1228b" onerror="bpLaunch.error('bp-art-6732880.js')" ></script>
 <script>
 /* =====================================================================
    หน้าจอชุดใหม่: ภารกิจ อันดับ สกิน ฉายา
@@ -3531,13 +3545,18 @@ function start() { Net.talk.init();iosApp(); resize(); guardOn(); sndIcon(); put
   $('bgoogle').onclick = async () => { SFX.click(); try { await Net.signIn(); } catch (e) { const c = e && e.code || ''; if (/popup-closed|cancelled/.test(c)) return; toast(/unauthorized-domain/.test(c) ? 'ยังไม่ได้เพิ่มโดเมนนี้ใน Firebase (Authorized domains)' : /operation-not-allowed|configuration-not-found/.test(c) ? 'ยังไม่ได้เปิดล็อกอิน Google ใน Firebase' : /popup-blocked/.test(c) ? 'เบราว์เซอร์บล็อกหน้าต่างล็อกอิน แตะอีกครั้ง' : 'ล็อกอินไม่สำเร็จ ลองใหม่อีกครั้ง', 'bad'); } }; $('bguest').onclick = () => { SFX.click(); go('s-char'); };
   window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 250)); document.addEventListener('focusout', () => setTimeout(resize, 300)); document.addEventListener('pointerdown', () => SFX.init(), true); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
   V = new View($('stage')); V.size(View0.w, View0.h, View0.dpr); go('s-login');
+  bpLaunch.done();
+  const refitBP=()=>{if(innerWidth>0&&innerHeight>0&&!document.hidden)resize()};
+  addEventListener('pageshow',refitBP);
+  document.addEventListener('visibilitychange',refitBP);
+  [160,600,1300].forEach(ms=>setTimeout(refitBP,ms));
   if (Net.ok) { busy(true); const slow = setTimeout(() => { busy(false); toast('เน็ตช้า ถ้าไม่เข้าเกมเอง ให้ปิดแล้วเปิดใหม่', 'bad'); }, 15000); Net.boot((me, err, e) => { clearTimeout(slow); busy(false); if (err === 'load') return toast('โหลด Firebase ไม่ได้ ตรวจอินเทอร์เน็ต', 'bad'); if (err === 'db') { console.warn(e); return toast('อ่านฐานข้อมูลไม่ได้ ตรวจว่าวางกฎ (Rules) แล้ว', 'bad'); } if (!me) { if (cur !== 's-login' && !(Battle.on && Battle.S && Battle.S.practice)) { Battle.stop(); go('s-login'); } return; } if (Battle.on && Battle.S.practice) Battle.stop(); if (me.fresh) go('s-char'); else landing(); }); }
   let last = performance.now(), liveT = 0;
   /* วาดเท่าที่จำเป็น: เต็มอัตราเฉพาะตอนภาพขยับ ตอนรอหรืออยู่เมนูลดเอง */
   const rate=()=>Battle.on||['s-fleet','s-home','s-shop','s-skin','s-garage','s-up','s-room','s-gacha'].includes(cur)||$('news').className==='on'?Opt.fps:Math.min(Opt.fps,gfx().menu);
   let due=0;
   const loop = now => { requestAnimationFrame(loop); const gap=1000/rate();if(now+.8<due)return;due=due&&now-due<gap?due+gap:now+gap; const dt = Math.min(.2, (now - last) / 1000); last = now; const t = now / 1000; if (Battle.on && V.S) { Battle.tick(dt); V.update(dt); V.draw(); } else { const c = V.c; c.setTransform(View0.dpr, 0, 0, View0.dpr, 0, 0); c.lineJoin = 'round'; c.lineCap = 'round'; Menu.dt = dt; Menu.draw(c, View0.w, View0.h, t); } if (!Lite.on && (['s-garage','s-room','s-skin','s-shop','s-fleet'].includes(cur)||$('news').className==='on'||(gfx().live && now-liveT>=gfx().live))) { liveT = now; LIVE.forEach(q => { if(q.live&&q.c.isConnected&&q.c.offsetWidth)q.draw(t); }); } }; requestAnimationFrame(loop); }
-Promise.race([Promise.all(['italic 900 30px Kanit', 'italic 800 20px Kanit', '700 20px Kanit', '500 20px Kanit'].map(f => document.fonts.load(f, 'กขA1')).concat(KREADY,driverReady)), new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(start);
+Promise.resolve().then(()=>Promise.race([Promise.all(['italic 900 30px Kanit', 'italic 800 20px Kanit', '700 20px Kanit', '500 20px Kanit'].map(f => document.fonts.load(f, 'กขA1')).concat(KREADY,driverReady)), new Promise(r => setTimeout(r, 2500))])).catch(() => {}).then(start);
 </script>
 </body>
 </html>
