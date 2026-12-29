@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="build" content="1798515596759">
+<meta charset="utf-8"><meta name="build" content="1798538636419">
 <title>ปุกปุยตูมตาม</title>
 <meta name="description" content="เกมยิงปืนใหญ่ผลัดตาบนมือถือแนวนอน สัตว์น่ารัก 10 ตัวขับรถปืนใหญ่ 15 คัน ปรับมุม แรง และเผื่อลม มี 8 แผนที่ ไอเทม 10 ชนิด ท่าไม้ตายประจำรถ ห้องออนไลน์ 2-10 คน เล่นกับบอทได้ ตู้กาชา และโหมดซ้อมยิงเป้านิ่ง แนวเกม turn-based artillery">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
@@ -371,7 +371,7 @@ canvas{display:block}.sp{flex:1}
 #fTiles{display:grid;flex:1;min-height:0;width:100%;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:.35rem}
 #fTiles .fTile{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;font:600 1.1rem/1.24 Kanit;padding:.1rem}
 .fTile img{height:0;flex:1;min-height:0;object-fit:contain;width:100%}.fTile em{position:absolute;right:.2rem;top:.1rem;font-size:1rem;color:#88ffe4;background:#11384f;border-radius:.5rem;padding:.1rem .32rem}
-.fPanel{gap:.28rem;padding:.65rem}.fPanel small{font-size:1.12rem}#fMsg{color:#ffdc82;min-height:1.55rem}#fRoll{width:100%;height:4rem;flex:none;font-size:1.58rem}
+.fPanel{gap:.28rem;padding:.65rem}.fPanel small{font-size:1.12rem}#fMsg{color:#ffdc82;min-height:1.55rem}.fBtns{display:flex;gap:.8rem;width:100%;flex:none}.fBtns .btn{flex:1 1 0;min-width:0;height:4rem;font-size:1.5rem;padding:0 .6rem;white-space:nowrap}
 .talkBar:not([hidden]){display:flex;gap:.42rem;align-items:center;flex:none}
 .voiceCtl{position:relative;width:3.65rem;height:3.65rem;border-radius:50%;border:.14rem solid #69ffcd;background:linear-gradient(#167069,#0a313e);color:#eefffe;display:grid;place-items:center;box-shadow:0 .18rem .32rem #08132680}
 .voiceCtl.silent{background:linear-gradient(#394565,#131a37);border-color:#acb8cf}
@@ -502,7 +502,7 @@ window.bpLaunch=(()=>{
 
   <section class="scr" id="s-frames"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">กาชากรอบโปรไฟล์</span><span class="sp"></span><span class="pl coin" id="fBalance"></span></div>
 <div class="starPage"><div class="starPane fPreview"><div id="fView"></div><b id="fTitle"></b><small id="fDesc"></small><button class="btn sm b" id="fWear"></button></div>
-<div class="starPane fPanel"><div id="fTiles"></div><p id="fMsg" aria-live="polite"></p><small>10 แบบแรก • แบบละ 0.5% รวม 5% • สุ่มซ้ำได้ ไม่มีการันตี</small><button class="btn y" id="fRoll"></button></div></div></section>
+<div class="starPane fPanel"><div id="fTiles"></div><p id="fMsg" aria-live="polite"></p><small>10 แบบแรก • โอกาสได้รวม 5% ต่อครั้ง • ได้แบบที่ยังไม่มีเท่านั้น ไม่มีการันตี</small><div class="fBtns"><button class="btn y" id="fRoll"></button><button class="btn p" id="fTen"></button></div></div></div></section>
 <section id="s-gacha" class="scr"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">ตู้กาชา</span><button id="openFrames" class="btn sm y">กรอบโปรไฟล์</button><span class="gclk" id="gclk" style="display:none"></span><span class="sp"></span><span class="pl coin" id="gcoin"></span></div><div class="gx"><div class="seg" id="gtab"></div><div class="gcs" id="gcars"></div><div class="gpt"><div class="gb"><i id="gbar"></i><span id="gpts"></span></div><small id="ghow"></small></div><div class="gbs"><button class="btn y" id="gspin"></button><button class="btn p" id="gten"></button></div><small class="god" id="godd"></small></div></section>
 
   <section id="s-day" class="scr"><div class="bar"><button class="ib" data-back aria-label="กลับ"></button><span class="ttl">ภารกิจ</span><span class="sp"></span><span class="pl coin" id="dcoin"></span></div><div class="panel"><div class="cols"><div style="flex:0 0 35rem"><div class="h3" id="dh"></div><div class="chk" id="dgrid"></div><button class="btn y" id="dgo" style="width:100%;margin-top:.9rem"></button></div><div><div class="h3">ภารกิจวันนี้</div><div id="dq"></div><p class="sub" style="margin-top:.7rem">เริ่มใหม่ทุกเที่ยงคืน นับจากเกมที่แข่งจนจบ</p></div></div></div></section>
@@ -649,7 +649,7 @@ const CARS = {
   draco: { n: 'มังกรดาราจักร', r: 'prism', gacha: 2, ae: 1, us: 'steal', price: 0, hp: 1750, mv: 140, ang: [5, 85], pv: [24, -44], len: 40, c: ['#ff4fd8', '#35e0ff'],
     s: [['ลมหายใจเนบิวลา', 'พ่นไฟดาราติดกัน 4 ลูก'], ['ดาวหางคู่แฝด', 'ดาวหาง 2 ดวงบินพันกัน'], ['มังกรคำรามล้างจักรวาล', 'พ่นลำแสงสีรุ้งกวาดทั้งแถบ ฟื้น 50% ของ HP สูงสุดทันทีเมื่อใช้ แม้ยิงไม่โดน']] },
   fenix: { n: 'วิหคเพลิงอมตะ', r: 'prism', gacha: 2, ae: 1, us: 'rebirth', price: 0, hp: 1700, mv: 140, ang: [5, 85], pv: [28, -38], len: 40, c: ['#ff5a1c', '#ffd84a'],
-    s: [['ขนนกเพลิง', 'ปักแล้วไฟลุกที่พื้น เผาซ้ำ 3 จังหวะ'], ['ไข่สุริยะ', 'ไข่ไฟแตกเป็นนกไฟ 3 ตัว พุ่งหาศัตรู'], ['วิหคคืนชีพ', 'นกไฟยักษ์โฉบทิ้งทางไฟ ใช้ครั้งแรกแล้วเก็บสิทธิ์ไว้จนตาย ฟื้น HP 50% ได้ครั้งเดียวต่อเกม']] },
+    s: [['ขนนกเพลิง', 'ปักแล้วไฟลุกที่พื้น เผาซ้ำ 3 จังหวะ'], ['ไข่สุริยะ', 'ไข่ไฟแตกเป็นนกไฟ 3 ตัว พุ่งหาศัตรู'], ['วิหคคืนชีพ', 'นกไฟยักษ์โฉบทิ้งทางไฟ ต้องโดนศัตรูถึงได้สิทธิ์ เก็บไว้จนตาย ฟื้น HP 50% ได้ครั้งเดียวต่อเกม']] },
   yuki: { n: 'จักรพรรดิน้ำแข็ง', r: 'prism', gacha: 2, ae: 1, us: 'ice', price: 0, hp: 1750, mv: 140, ang: [5, 84], pv: [28, -38], len: 40, c: ['#3aa8ff', '#d8f6ff'],
     s: [['ลิ่มเหมันต์', 'ปักแล้วผลึกน้ำแข็งแทงขึ้นจากพื้นซ้ำ 3 จุด'], ['ฝูงหมาป่าหิมะ', 'หมาป่าวิญญาณ 3 ตัว กระโจนหาศัตรู'], ['จันทร์เสี้ยวเยือกแข็ง', 'หมาป่ายักษ์หอนเรียกพายุ คนโดนตาหน้าเดินไม่ได้ และยิงแล้วกระสุนสลายกลางอากาศ']] },
   umbra: { n: 'จอมมารเงา', r: 'prism', gacha: 2, ae: 1, us: 'hex', price: 0, hp: 1700, mv: 150, ang: [6, 85], pv: [28, -38], len: 40, c: ['#6a1fd0', '#b8ff3a'],
@@ -666,7 +666,7 @@ const FREE_CAR = 'sun';
 
 /* โล่สีรุ้ง: โอกาสได้ตอนยิง และดาเมจที่รับแทนเลือดได้ (อยู่ถึงตาหน้าของตัวเอง ไม่ทับซ้อน) */
 const AEGIS = { p: 0.2, hp: 500 };
-/* ความสามารถพิเศษของไม้ตายรถสีรุ้ง: ghost = ล่องหนจนถึงตาหน้าของตัวเอง, stun = คนที่โดนข้ามตาถัดไป, steal = ฟื้นครึ่งหนึ่งของ HP สูงสุดเมื่อใช้, ice = ตาหน้าเดินไม่ได้และกระสุนสลายกลางอากาศ, hex = ตาหน้ายิงโดนแต่ดาเมจ 0 และตัดคืนชีพของศัตรูที่โดน, tide = ซัดกระเด็นไกล, sunder = ทำลายโล่และเกราะก่อนคิดดาเมจ, rebirth = ใช้ไม้ตายแล้วเก็บสิทธิ์จนตาย ฟื้นเลือด 50% เกมละครั้ง */
+/* ความสามารถพิเศษของไม้ตายรถสีรุ้ง: ghost = ล่องหนจนถึงตาหน้าของตัวเอง, stun = คนที่โดนข้ามตาถัดไป, steal = ฟื้นครึ่งหนึ่งของ HP สูงสุดเมื่อใช้, ice = ตาหน้าเดินไม่ได้และกระสุนสลายกลางอากาศ, hex = ตาหน้ายิงโดนแต่ดาเมจ 0 และตัดคืนชีพของศัตรูที่โดน, tide = ซัดกระเด็นไกล, sunder = ทำลายโล่และเกราะก่อนคิดดาเมจ, rebirth = ไม้ตายโดนศัตรูแล้วเก็บสิทธิ์จนตาย ฟื้นเลือด 50% เกมละครั้ง */
 const ULTRA = { ghost: 'ล่องหน 1 เทิร์น', stun: 'สตั้น 1 เทิร์น', steal: 'ฟื้น 50% ของ HP สูงสุด', rebirth: 'คืนชีพ 1 ครั้ง HP 50%', ice: 'แช่แข็ง กระสุนสลาย 1 เทิร์น', hex: 'คำสาปยิง MISS 1 เทิร์น + ตัดคืนชีพ', tide: 'ซัดกระเด็นไกล', sunder: 'ทำลายโล่และเกราะ' }, DRACO_HEAL = 0.5;
 
 /* ตู้กาชา: many = จำนวนครั้งของปุ่มสุ่มรวด (ราคา โอกาส และแต้มอยู่ใน BOOTH) */
@@ -868,7 +868,7 @@ const BOOTH = {
   car:  { n: 'ตู้รถ', s: 'gs', p: 'gp', cost: 200, odds: 20, full: 100, what: 'รถ', k: 'cars', ids: () => GACHA_IDS },
   skin: { n: 'ตู้สกิน', s: 'ks', p: 'kp', cost: 200, odds: 20, full: 100, what: 'สกิน', k: 'sk', ids: () => skinsBy('gacha') },
   char: { n: 'ตัวละคร', s: 'cs', p: '', cost: 500, odds: 6.25, full: 0, what: 'ตัวละคร', k: 'chs', ids: () => CHAR_WON.filter(k => k !== 'rpan') },
-  lim:  { n: 'ลิมิเต็ด', s: 'ls', p: '', cost: 300, odds: 100, full: 0, what: 'รถ', k: 'cars', ids: () => LIMIT.rounds[Net.lim().i].cars }
+  lim:  { n: 'ลิมิเต็ด', s: 'ls', p: '', cost: 300, odds: 100, full: 0, what: 'รถ', k: 'cars', ids: () => Net.lim().cars }
 };
 
 /* ---------- เหตุการณ์สุ่มกลางเกม: เกิดทุกกี่ตา = จำนวนคน + 1 (อย่างน้อย 3) ---------- */
@@ -896,28 +896,30 @@ const PACKS = { 35: 100000, 59: 180000, 100: 350000, 149: 525000, 199: 700000, 2
 const BET = { min: 2000, max: 1000000, pre: [2000, 5000, 10000, 50000, 100000, 500000, 1000000], wait: 180000, dead: 7200000 };
 /* รอบขายตู้ลิมิเต็ด: เริ่มนับตอน GM เปิดเกมรุ่นนี้ครั้งแรก หมดรอบแล้วรอบถัดไปเข้าต่อเอง  เพิ่มคันใหม่เมื่อไร เปลี่ยน id แล้วเวลาเริ่มนับใหม่ */
 const SALE_MS=864000000
-const LIMIT={id:'rotation10',rounds:['hong','titan','draco','fenix','yuki','umbra','posei','eclip'].map(k=>({ms:SALE_MS,cars:[k]}))}
+const LIMIT={id:'rotation10',ids:['hong','titan','draco','fenix','yuki','umbra','posei','eclip']}
+/* ขายพร้อมกัน 3 คัน: GM เลือกเองที่ sale/featured (i, j, k) ครบ 10 วันเลื่อนไปอีก 3 คันเอง  i ที่คืนให้ = รหัสชุด ใช้เทียบว่ารอบเปลี่ยนหรือยัง (กฎฐานข้อมูลใช้สูตรเดียวกัน) */
 function limAt(sale,t,featured){
- if(featured&&featured.at<=t)sale=featured.at-featured.i*SALE_MS
- if(!sale||t<sale)return {i:0,left:-1}
- const elapsed=t-sale
- return {i:Math.floor(elapsed/SALE_MS)%LIMIT.rounds.length,left:SALE_MS-elapsed%SALE_MS}
+ const f=featured&&featured.at<=t?featured:null,N=LIMIT.ids.length;if(f)sale=f.at
+ const el=sale&&t>=sale?t-sale:-1,n=el<0?0:Math.floor(el/SALE_MS),a=f?f.i:0,q=[a,f&&f.j!==undefined?f.j:a+1,f&&f.k!==undefined?f.k:a+2].map(x=>(x+3*n)%N)
+ return {i:q[0]*64+q[1]*8+q[2],cars:q.map(x=>LIMIT.ids[x]),left:el<0?-1:SALE_MS-el%SALE_MS}
 }
+/* ก่อนมีช่อง limitedCar: รอบละคัน */
+const oldRound=(sale,t)=>[LIMIT.ids[Math.floor((t-sale)/SALE_MS)%LIMIT.ids.length]]
 function legacyCars(start,t){
  const d=t-(start||t)
  return d<36000000?['hong','titan','draco']:[['fenix','yuki','umbra','posei','eclip'][Math.min(4,Math.floor((d-36000000)/86400000))]]
 }
-const limRound = k => LIMIT.rounds.findIndex(r => r.cars.includes(k));
+const limRound = k => { const x = LIMIT.ids.indexOf(k); if (x < 0) return -1; const L = Net.lim(); return L.cars.includes(k) ? L.i : 1000 + x; };
 /* ป้ายประกาศตอนเข้าเกม: มีอัปเดตใหม่ให้เปลี่ยน id แล้วป้ายจะขึ้นอีกครั้ง แม้คนที่ติ๊กไม่แสดงวันนี้
    booth = ปุ่มพาไปตู้ไหน  lim: 1 = รถลิมิเต็ดที่กำลังขาย (เปลี่ยนเองตามรอบ) */
 const NEWS = { id: 'rainbow08-v1', list: [
 {tag:'ใหม่', t:'ขบวนรถสายรุ้ง', d:'โฉมใหม่ทั้ง 8 คัน พร้อมสกิล 24 ท่าและปุ่มต่อสู้ชุดใหม่',ch:'gojo',car:'draco',booth:'lim'},
-  {tag:'อัปเดตใหม่',t:'กรอบโปรไฟล์วิบวับ',d:'10 แบบ • สุ่มละ 200 เหรียญ แบบละ 0.5% ไม่มีการันตี ล็อกอินครบ 7 วันรับกรอบช่อเงิน แรงค์ตำนานรับกรอบมงกุฎทอง',booth:'frames'},
+  {tag:'อัปเดตใหม่',t:'กรอบโปรไฟล์วิบวับ',d:'10 แบบ • สุ่มละ 200 เหรียญ โอกาส 5% ไม่ออกซ้ำแบบที่มีแล้ว ล็อกอินครบ 7 วันรับกรอบช่อเงิน แรงค์ตำนานรับกรอบมงกุฎทอง',booth:'frames'},
   { tag:'ใหม่ • แชทเสียง',t:'คุยกับเพื่อนในเกม',d:'เปิดไมค์ได้ตั้งแต่ในห้องถึงสนามแข่ง ปิดลำโพงเพื่อปิดเสียงสนทนาแยกจากเสียงเกม',car:'draco'},
-  { tag: 'รถลิมิเต็ด • คันละ 10 วัน', lim: 1, booth: 'lim' },
+  { tag: 'รถลิมิเต็ด • ชุดละ 3 คัน', lim: 1, booth: 'lim' },
   { tag: 'ตัวละครใหม่', t: 'นักขับใหม่ 5 คน', d: 'เซฟีร์ ไกรซ์ ลูนาร์ สปาร์ค และอัคนิล สุ่มได้ที่ตู้ตัวละคร', ch: 'gojo', car: 'eclip', booth: 'char' },
   { tag: 'สกินใหม่', t: 'เอฟเฟกต์รอบรถ', d: 'มังกรทอง อัสนีเทพ หลุมดำ และอีกเพียบ ใส่ได้กับรถทุกคัน', car: 'yuki', pt: 'p_drg', booth: 'skin' },
-  { tag: 'ปรับสกิล', t: 'วิหคเพลิงอมตะ', d: 'ใช้ไม้ตายก่อนตาย ฟื้นด้วย HP 50% (เกมละครั้ง)', car: 'fenix' }
+  { tag: 'ปรับสกิล', t: 'วิหคเพลิงอมตะ', d: 'ไม้ตายต้องโดนศัตรู ถึงได้สิทธิ์ฟื้น HP 50% (เกมละครั้ง)', car: 'fenix' }
 ] };
 /* สุ่มด่าน: เจ้าของห้องสุ่มแมพใหม่ตอนเริ่มทุกเกม ไม่ซ้ำแมพก่อนหน้า */
 const RMAP = 'rand', mapInfo = k => k === RMAP ? { n: 'สุ่มด่าน', d: 'สุ่มแมพใหม่ให้ทุกเกม รู้ตอนเริ่มแข่ง' } : MAPS[k];
@@ -1127,6 +1129,8 @@ class Sim {
   hurt(i, d, o, direct=false) { const S = this.S, u = S.units[i], me = S.units[this.src]; if (u.ghost) return; if (!me) { if (!u.hp) return; if (u.shield) d *= 0.55; if (u.armor) d *= 0.65; d = this.soak(i, Math.max(1, Math.round(d))); if (!d) return; u.hp -= Math.min(u.hp, d); this.e('hp', { u: i, d: -d, hp: u.hp }, 20); if (!u.hp) this.kill(i, 'meteor'); return; } if (!u.hp || this.ally(i)) return; /* โดนคำสาป: ยิงโดนแต่ไม่เข้า */ if (this.miss) { this.e('miss', { u: i }, 24); return; } if (this.isUlt && CARS[me.c].us === 'sunder' && this.foe(i)) this.sunder(i); if (i === this.src) d *= 0.5; if (u.shield) d *= 0.55; if (u.armor) d *= 0.65; d = Math.max(1, Math.round(d * S.dm)); u.ult = Math.min(100, u.ult + d * 0.04); const us = this.isUlt && this.foe(i) ? CARS[me.c].us : ''; if (us === 'stun' && !u.stun) { u.stun = 1; this.e('stat', { u: i, s: 'stun' }); } if ((us === 'ice' || us === 'hex') && !u[us]) { u[us] = 1; if (us === 'ice') u.freeze = 1; this.e('stat', { u: i, s: us === 'ice' ? 'freeze' : 'hex', ult: 1 }); }
     /* จอมมารเงา: โดนไม้ตายแล้วสลายบัฟคืนชีพ และคืนชีพไม่ได้อีกทั้งเกม (nr) ทำก่อนหักเลือด จึงกันได้แม้โดนทีเดียวตาย */
     if (us === 'hex' && !u.nr) { u.nr = 1; if (!u.rbu && (u.reb || u.boss === 'fenix' || CARS[u.c].us === 'rebirth')) { u.reb = 0; this.e('stat', { u: i, s: 'unrebirth', cut: 1 }); } }
+    /* วิหคเพลิง: ไม้ตายต้องโดนศัตรูก่อน ถึงจะได้บัฟคืนชีพ */
+    if (us === 'rebirth' && me.hp && !me.rbu && !me.nr && !me.reb) { me.reb = 1; this.e('stat', { u: this.src, s: 'rebirth' }); }
     if (u.ae) { if (this.foe(i)) { me.far = Math.max(me.far, Math.abs(u.x - me.x)); me.ult = Math.min(100, me.ult + Math.min(d, u.ae) * 0.03 * (this.isUlt ? 0 : 1)); } d = this.soak(i, d); if (!d) return; }
     const real = Math.min(u.hp, d); u.hp -= real; if (this.foe(i) || (i !== this.src && !u.hp && !(S.mode === 'team' && u.t === me.t))) { me.dealt += real; me.far = Math.max(me.far, Math.abs(u.x - me.x)); me.ult = Math.min(100, me.ult + d * 0.03 * (this.isUlt ? 0 : 1)); if (o && o.steal) this.heal(this.src, d * o.steal); }
     this.e('hp', { u:i, d:-d, hp:u.hp, direct, actual:real, source:this.src }, 20); if (!u.hp) this.kill(i, 'hit'); }
@@ -1251,8 +1255,8 @@ const boxAt = (S, x, y) => S.box.find(b => Math.abs(b.x - x) < 30 && Math.abs(b.
 /* เดินตามคำสั่ง หักน้ำมันของตานี้ (fu = ใช้ไปแล้ว) คืนกล่องที่ชนระหว่างทาง */
 function drive(S, u, mv, it) { const got = []; let left = Math.max(0, fuelOf(u, u.fx ? 'fuel' : it) - u.fu); (mv || []).forEach(q => { let n = Math.min(left, Math.abs(q | 0)); left -= n; u.fu += n; while (n-- > 0) if (!walkStep(S, u, q > 0 ? 1 : -1)) break; else if (S.box.length) S.box.forEach(b => { if (Math.abs(b.x - u.x) < 30 && Math.abs(b.y - u.y) < 50 && !got.includes(b)) got.push(b); }); }); return got; }
 /* ---------- GM แกล้ง: up เสกให้ลอย / near ย้ายไปข้าง ๆ คนอื่น / flip หงายรถ ----------
-   แทรกระหว่างตาได้ ไม่เปลี่ยนตา ไม่เสียเลือด  ลอยกับหงายหายเองเมื่อจบตาของคนนั้น  ห้องเดิมพันใช้ไม่ได้ (กฎฐานข้อมูลกันซ้ำอีกชั้น) */
-const canPrank = (S, i) => { const u = S.units[i]; return !!u && u.hp > 0 && !u.quit && !u.boss && !u.ghost && !S.over && !S.bet && !S.practice; };
+   แทรกระหว่างตาได้ ไม่เปลี่ยนตา ไม่เสียเลือด  ลอยกับหงายหายเองเมื่อจบตาของคนนั้น  ใช้ได้ทุกห้องรวมห้องเดิมพัน (GM ที่ลงเดิมพันเองแกล้งไม่ได้) */
+const canPrank = (S, i) => { const u = S.units[i]; return !!u && u.hp > 0 && !u.quit && !u.boss && !u.ghost && !S.over && !S.practice; };
 /* เส้นทางให้กล้องกับตัวรถเคลื่อนตาม h = โค้งขึ้นกี่หน่วย */
 function glide(m, i, x0, y0, x1, y1, n, h) { const p = []; for (let k = 0; k <= n; k++) { const q = k / n; p.push(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q - h * 4 * q * (1 - q)); } m.ut.push({ u: i, t0: m.t, t1: m.t + n, p }); }
 /* ที่ว่างข้าง ๆ คนเป้าหมาย: ฝั่งที่ใกล้ตัวก่อน */
@@ -1284,7 +1288,7 @@ function applyAct(S, act) { setWorld(S.map);
     u.dir = act.d < 0 ? -1 : 1; m.e('ready', { u: i, x: u.x, y: u.y, dir: u.dir, a: act.a, s, it }); got.forEach(b => m.open(b, i));
     if (it) m.e('item', { u: i, i: it }, 30); if (it === 'heal') m.heal(i, 260); if (it === 'shield') { u.shield = 1; m.e('stat', { u: i, s: 'shield' }); } if (it === 'armor') { u.armor = 2; m.e('stat', { u: i, s: 'armor', n: 2 }); } if (it === 'fan') { S.wind = -S.wind; m.e('wind', { w: S.wind }); } if (it === 'chili') m.mul *= 1.35; if (it === 'big') m.rm = 1.4;
     m.t = it ? 26 : 10; m.isUlt = s === 3; m.fiz = !!u.ice; m.miss = !!u.hex;
-    if (s === 3) { u.nu++; u.ult = 0; m.e('ult', { u: i }); if (CARS[u.c].us === 'steal') m.heal(i, u.max * DRACO_HEAL); if (CARS[u.c].us === 'ghost') m.at(30, () => { if (!u.hp) return; u.ghost = 1; u.push = 0; m.e('stat', { u: i, s: 'ghost' }); }); if (CARS[u.c].us === 'rebirth' && !u.rbu && !u.nr && !u.reb && u.hp) { u.reb = 1; m.e('stat', { u: i, s: 'rebirth' }); } }
+    if (s === 3) { u.nu++; u.ult = 0; m.e('ult', { u: i }); if (CARS[u.c].us === 'steal') m.heal(i, u.max * DRACO_HEAL); if (CARS[u.c].us === 'ghost') m.at(30, () => { if (!u.hp) return; u.ghost = 1; u.push = 0; m.e('stat', { u: i, s: 'ghost' }); });  }
     if (wp) { m.e('item', { u: i, i: 'warp' }, 20); const f = { k: 'warp', st: 'warp', r: 0, d: 0, b: '_warp' }; m.fire(act, f, 1); }
     else if (it === 'swap') m.fire(act, { k: 'swap', st: 'warp', r: 0, d: 0, b: '_swap' }, 1);
     else { const def = SHOT[u.c][s - 1]; if(S.effect===4)m.mul*=2;
@@ -3753,7 +3757,7 @@ const Net = (() => {
   z.talk=talk
 
   /* ยังไม่ใส่ค่า Firebase: เปิดดูทุกหน้าและซ้อมยิงได้ แต่ออนไลน์ไม่ได้ */
-  if (!z.ok) { const no = async () => { throw new Error('demo'); }; return Object.assign(z, { demo: true, friends: {}, reqs: {}, pub: {}, boot() {}, signIn: no, signOut: async () => { z.me = null; }, create: async (n, ch) => z.me = { n, ch, id: '------', coin: 0, car: FREE_CAR, cars: { [FREE_CAR]: true }, bag: DEFAULT_BAG.join(','), games: 0, wins: 0 }, save: async p => { Object.assign(z.me, p); }, buy: no, addFriend: no, makeRoom: no, joinRoom: no, spin: no, claim: no, left: kind => BOOTH[kind].ids().filter(k => !((z.me || {})[BOOTH[kind].k] || {})[k]), fullPt: () => false, lucky: () => false, redeem: no, gm: false, lobby: {}, mails: {}, mailed: {}, clans: {}, clanof: {}, cinv: {}, cSent: {}, clanOf: () => '', myClan: () => '', clanMen: () => [], clanMk: no, clanAsk: no, clanIn: no, clanNo: no, clanKick: no, clanOut: no, seasonPts: async () => ({}), lim: () => ({ i: 0, left: LIMIT.rounds[0].ms }), slipUrl: '', top1: null, tops: {}, topList: () => [], askTop: no, dropTop: no, okTop: no, noTop: no, mailList: () => [], unread: () => 0, myRank: () => 0, prize: null, day: () => ({ g: 0, k: 0, u: 0, c: {} }), canCheck: () => false, todo: () => 0, checkin: no, quest: no, buySkin: no, top: async () => [], takePrize: no, watchLobby() {}, all: {}, sent: {}, watchAll() {}, addUid: no, leave: async () => {}, order: () => [], isHost: () => false }); }
+  if (!z.ok) { const no = async () => { throw new Error('demo'); }; return Object.assign(z, { demo: true, friends: {}, reqs: {}, pub: {}, boot() {}, signIn: no, signOut: async () => { z.me = null; }, create: async (n, ch) => z.me = { n, ch, id: '------', coin: 0, car: FREE_CAR, cars: { [FREE_CAR]: true }, bag: DEFAULT_BAG.join(','), games: 0, wins: 0 }, save: async p => { Object.assign(z.me, p); }, buy: no, addFriend: no, makeRoom: no, joinRoom: no, spin: no, claim: no, left: kind => BOOTH[kind].ids().filter(k => !((z.me || {})[BOOTH[kind].k] || {})[k]), fullPt: () => false, lucky: () => false, redeem: no, gm: false, lobby: {}, mails: {}, mailed: {}, clans: {}, clanof: {}, cinv: {}, cSent: {}, clanOf: () => '', myClan: () => '', clanMen: () => [], clanMk: no, clanAsk: no, clanIn: no, clanNo: no, clanKick: no, clanOut: no, seasonPts: async () => ({}), lim: () => ({ i: 0, cars: LIMIT.ids.slice(0, 3), left: SALE_MS }), slipUrl: '', top1: null, tops: {}, topList: () => [], askTop: no, dropTop: no, okTop: no, noTop: no, mailList: () => [], unread: () => 0, myRank: () => 0, prize: null, day: () => ({ g: 0, k: 0, u: 0, c: {} }), canCheck: () => false, todo: () => 0, checkin: no, quest: no, buySkin: no, top: async () => [], takePrize: no, watchLobby() {}, all: {}, sent: {}, watchAll() {}, addUid: no, leave: async () => {}, order: () => [], isHost: () => false }); }
 
   /* ---------- เริ่มต้นและล็อกอิน ---------- */
   z.boot = async cb => { if (!z.ok) return cb(null, 'config'); const b = `https://www.gstatic.com/firebasejs/${FB_VER}/`; try { const [A, u, d] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-auth.js'), import(b + 'firebase-database.js')]); U = u; D = d; const app = A.initializeApp(cfg); auth = U.getAuth(app); auth.languageCode = 'th'; db = D.getDatabase(app); } catch (e) { return cb(null, 'load'); }
@@ -3786,10 +3790,13 @@ const Net = (() => {
       roll=(await D.get(R('users/'+uid+'/frameRoll'))).val()
     }
     if(!roll||roll.done||z.uid!==uid)throw Error('reload')
-    const i=frameResult(roll),dup=i&&!!z.me.frames?.['f'+i],patch={'frameRoll/done':true}
+    /* เลขที่ออกตรงกับแบบที่มีแล้ว: ได้แบบอื่นที่ยังไม่มีแทน (w = แบบที่เลขออก, g = แบบที่ได้จริง ให้กฎตรวจ) */
+    const own=(await D.get(R('users/'+uid+'/frames'))).val()||{},hit=frameResult(roll),patch={'frameRoll/done':true},rest=[4,5,6,7,8,9,10,11,12,13].filter(k=>!own['f'+k])
+    let i=hit
+    if(hit&&own['f'+hit]){i=rest.length?pick(rest):0;if(i){patch['frameRoll/w']='f'+hit;patch['frameRoll/g']='f'+i}}
     if(i)patch['frames/f'+i]=true
     await D.update(base,patch)
-    return {i,dup}
+    return {i,full:rest.length-(i?1:0)<=0}
   }
   async function loginFrame(){
     if(!z.uid||!z.me||z.me.frames?.f14)return
@@ -3822,13 +3829,13 @@ const Net = (() => {
   z.lucky = kind => { if(kind==="char")return !!charPrize(z.me); const G = BOOTH[kind], v = z.me && z.me[G.s]; return rateWin(v, G.odds, z.rates[kind]); };
   /* เรทตู้: GM ปรับจากเมนู ทุกเครื่องเห็นทันที */
   z.setRate = (kind, pct) => D.set(R('cfg/rate/' + kind), pct ? { t: Math.round(pct * 100), at: D.serverTimestamp() } : null);
-  z.left = kind => { const G = BOOTH[kind], own = (z.me || {})[G.k] || {}; /* ถูกรางวัลรอบไหน ได้รถของรอบนั้น */ return (kind === 'lim' && z.lucky(kind) ? (z.me.limitedCar?[z.me.limitedCar]:z.sale&&z.me.ls>=z.sale?LIMIT.rounds[limAt(z.sale,z.me.ls).i].cars:legacyCars(z.oldSale,z.me.ls)) : G.ids()).filter(k => !own[k]); };
+  z.left = kind => { const G = BOOTH[kind], own = (z.me || {})[G.k] || {}; /* ถูกรางวัลรอบไหน ได้รถของรอบนั้น */ return (kind === 'lim' && z.lucky(kind) ? (z.me.limitedCar?[z.me.limitedCar]:z.sale&&z.me.ls>=z.sale?oldRound(z.sale,z.me.ls):legacyCars(z.oldSale,z.me.ls)) : G.ids()).filter(k => !own[k]); };
   z.fullPt = kind => { const G = BOOTH[kind]; return !!G.p && ((z.me || {})[G.p] || 0) >= G.full; };
   const pick = a => a[Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 * a.length)];
   z.spin = async kind => { const p = R('users/' + z.uid), G = BOOTH[kind], q = { coin: D.increment(-G.cost), [G.s]: D.serverTimestamp() }; if(kind==='lim'){
        const L=z.lim()
        if(L.left<=0||Gacha.round!==L.i)throw Error('round changed')
-       q.limitedCar=LIMIT.rounds[L.i].cars[0]
+       q.limitedCar=pick(L.cars.filter(k=>!(z.me.cars||{})[k]))||L.cars[0]
     }if(kind==="char")q.charPaid=D.serverTimestamp(); if (G.p) q[G.p] = D.increment(1); await D.update(p, q); z.me = (await D.get(p)).val(); return z.lucky(kind); };
   /* รับของรางวัล: จากดวง (lucky) หรือแลกแต้มครบ */
   z.claim = async kind => { const m = z.me, G = BOOTH[kind], id = kind==="char"?charPrize(m):pick(z.left(kind)); if (!id) return null; const p = { [G.k + '/' + id]: true, [G.k === 'cars' ? 'buy' : 'got']: id }; if (z.lucky(kind)) p[G.s] = m[G.s] + (kind==="char"||z.rates[kind] ? .5 : 1); else if (z.fullPt(kind)) p[G.p] = m[G.p] - G.full; else return null; await D.update(R('users/' + z.uid), p); return id; };
@@ -3914,17 +3921,17 @@ const Net = (() => {
   z.sale = null; let saleGot = false; function watchSale() { offs.push(D.onValue(R('sale/c1'),snap=>z.oldSale=snap.val()),D.onValue(R('sale'), s => { const record=s.val()||{};z.featured=record.featured||null;z.sale=record[LIMIT.id]||null; saleGot = true; openSale(); z.onSale && z.onSale(); }, () => {})); }
   function openSale() { if (z.gm && saleGot && !z.sale) D.set(R('sale/' + LIMIT.id), D.serverTimestamp()).catch(() => {}); }
   z.lim = () => limAt(z.sale, now(),z.featured);
-  z.publishCar=async i=>{
+  z.publishCar=async set=>{
     if(!z.up)throw Error('OFFLINE')
     if(!z.gm||!z.uid||auth.currentUser?.uid!==z.uid)throw Error('GM_ONLY')
-    if(!Number.isInteger(i)||!LIMIT.rounds[i])throw Error('INVALID_INDEX')
+    if(!Array.isArray(set)||set.length!==3||new Set(set).size!==3||set.some(x=>!Number.isInteger(x)||!LIMIT.ids[x]))throw Error('INVALID_INDEX')
     const admin=(await D.get(R('gm/u'))).val()
     if(!admin||admin!==z.uid)throw Error('GM_ONLY')
-    const target=R('sale/featured')
-    await D.set(target,{at:D.serverTimestamp(),i})
+    const target=R('sale/featured'),[i,j,k]=set
+    await D.set(target,{at:D.serverTimestamp(),i,j,k})
     let saved
     try{saved=(await D.get(target)).val()}catch{throw Error('READBACK')}
-    if(!z.up||!saved||saved.i!==i||!Number.isFinite(saved.at))throw Error('READBACK')
+    if(!z.up||!saved||saved.i!==i||saved.j!==j||saved.k!==k||!Number.isFinite(saved.at))throw Error('READBACK')
     z.featured=saved
     z.onSale?.()
   };
@@ -4207,6 +4214,62 @@ Object.assign(UI, {
 });
 </script>
 <script>
+/* ---------- กาชากรอบ: สุ่ม 10 ครั้ง และได้เฉพาะแบบที่ยังไม่มี ---------- */
+frameScreen = function () {
+  const m = Me(), box = $('fTiles'), view = $('fView'), one = $('fRoll'), ten = $('fTen'), wear = $('fWear'), has = i => !!m.frames?.['f' + i], pending = m.frameRoll?.done === false, N = GACHA.many;
+  const left = FRAME_NAMES.slice(4, 14).filter((_, j) => !has(j + 4)).length, need = (N - (pending ? 1 : 0)) * 200;
+  put2($('fBalance'), ic('coin'), money(m.coin));
+  const choose = i => {
+    frameChoice = i; view.replaceChildren(frameFace(m.ch, i)); $('fTitle').textContent = FRAME_NAMES[i];
+    $('fDesc').textContent = i === 14 ? 'ล็อกอินครบ 7 วัน • ' + (has(i) ? 7 : (m.frameDays?.n || 0)) + '/7' : i === 15 ? 'แรงค์ตำนาน • 1,000 คะแนน' : has(i) ? 'ได้รับแล้ว ไม่ออกซ้ำ' : 'สุ่มได้จากตู้กรอบ';
+    wear.textContent = m.fr === i ? 'สวมอยู่' : has(i) ? 'สวมกรอบนี้' : 'ยังไม่ได้รับ'; wear.disabled = !has(i) || m.fr === i || frameBusy;
+    [...box.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j + 4 === i)));
+  };
+  box.replaceChildren(...FRAME_NAMES.slice(4).map((n, j) => { const i = j + 4, b = h('button', 'fTile'); b.append(frameImg(i), h('span', '', n)); if (has(i)) b.append(h('em', '', m.fr === i ? 'สวม' : '✓')); b.onclick = () => { SFX.click(); choose(i); }; return b; }));
+  choose(frameChoice);
+  one.disabled = frameBusy || (!left && !pending); ten.disabled = frameBusy || !left; ten.style.display = left ? '' : 'none';
+  if (!left && !pending) one.textContent = 'ครบ 10 แบบแล้ว'; else if (pending) one.textContent = 'ดูผลครั้งล่าสุด'; else put2(one, 'สุ่ม 1 ครั้ง', ic('coin'), '200');
+  put2(ten, `สุ่ม ${N} ครั้ง`, ic('coin'), money(need));
+  wear.onclick = async () => { if (frameBusy) return; wear.disabled = true; try { await Net.wearFrame(frameChoice); toast('สวมกรอบแล้ว', 'good'); } catch { toast('บันทึกกรอบไม่สำเร็จ', 'bad'); } if (cur === 's-frames') frameScreen(); };
+  const roll = async n => {
+    if (frameBusy) return; if (!Net.ok || !Net.uid) return toast('เข้าสู่ระบบก่อนสุ่ม', 'bad'); const cost = n > 1 ? need : pending ? 0 : 200; if (m.coin < cost) return toast(`เงินไม่พอ ขาดอีก ${money(cost - m.coin)}`, 'bad');
+    frameBusy = true; one.disabled = ten.disabled = wear.disabled = true; SFX.crank(); $('fMsg').textContent = ''; view.classList.add('rolling'); const btn = n > 1 ? ten : one, got = [], wait = new Promise(ok => setTimeout(ok, 720)); let k = 0, err = false;
+    try { while (k < n) { btn.textContent = n > 1 ? `กำลังสุ่ม ${k + 1}/${n}` : 'กำลังสุ่ม…'; const r = await Net.drawFrame(); k++; if (r.i) got.push(r.i); if (r.full) break; } } catch (e) { console.warn(e); err = true; }
+    await wait; view.classList.remove('rolling'); frameBusy = false; if (got.length) frameChoice = got[got.length - 1];
+    const msg = k ? (n > 1 ? `สุ่ม ${k} ครั้ง ` : '') + (got.length ? 'ได้กรอบ ' + got.map(i => FRAME_NAMES[i]).join(' / ') : 'ไม่ได้กรอบ') : '';
+    if (cur === 's-frames') { frameScreen(); $('fMsg').textContent = msg; if (got.length) SFX.coin(); else SFX.pop(); } else if (msg) toast(msg);
+    if (err) toast('สุ่มไม่ครบ ตรวจการเชื่อมต่อและ Firebase Rules แล้วกดต่อได้ ผลที่ค้างไม่หาย', 'bad');
+  };
+  one.onclick = () => roll(1); ten.onclick = () => roll(N);
+};
+/* ---------- GM: เลือกรถลิมิเต็ด 3 คันที่ขายพร้อมกัน ---------- */
+gmSalePage = function () {
+  if (!Net.gm) return go('s-home');
+  const grid = $('gmFleet'), action = $('gmPublish'), ids = LIMIT.ids, same = () => { const L = Net.lim(); return picked.length === 3 && picked.every(k => L.cars.includes(k)); };
+  let picked = Net.lim().cars.slice(), waiting = false;
+  const show = id => { const C = CARS[id]; $('gmCar').textContent = C.n; $('gmStat').textContent = 'HP ' + money(C.hp) + '  •  เดิน ' + C.mv + '  •  มุมยิง ' + C.ang.join('–') + '°';
+    $('gmSkills').replaceChildren(...C.s.map(([n, d], j) => { const row = h('div', 'gmSkill'), b = h('div'); b.append(h('b', '', (j === 2 ? 'ไม้ตาย' : 'สกิล ' + (j + 1)) + ' • ' + n), h('small', '', d)); row.append(pic('', (c, w) => drawShellIcon(c, id, j, w)), b); return row; }));
+    $('gmPreview').replaceChildren(rigPic(id, Me().ch, true, 0, { q: 3 })); LIVE.forEach(q => { if (!q.c.isConnected) LIVE.delete(q); }); };
+  const refresh = () => { const L = Net.lim(), on = L.left > 0;
+    $('gmNow').textContent = on ? 'กำลังขาย 3 คัน  •  เหลือ ' + Math.floor(L.left / 86400000) + ' วัน ' + Math.floor(L.left / 3600000 % 24) + ' ชม.' : 'กำลังโหลดรอบขาย';
+    [...grid.children].forEach((e, i) => { e.setAttribute('aria-pressed', String(picked.includes(ids[i]))); e.classList.toggle('selling', on && L.cars.includes(ids[i])); e.disabled = waiting; });
+    action.disabled = waiting || !on || picked.length !== 3 || same(); action.textContent = waiting ? 'กำลังบันทึก…' : !on ? 'กำลังโหลด…' : picked.length !== 3 ? `เลือกแล้ว ${picked.length}/3 คัน` : same() ? 'กำลังวางขาย 3 คันนี้' : 'วางขาย 3 คันนี้ • 10 วัน'; };
+  grid.replaceChildren(...ids.map(id => { const b = h('button', 'gmVehicle'); b.append(rigPic(id, null, false, 0, { q: 2 }), h('span', '', CARS[id].n)); b.onclick = () => { SFX.click(); show(id); if (picked.includes(id)) picked = picked.filter(k => k !== id); else if (picked.length < 3) picked.push(id); else toast('เลือกได้ 3 คัน แตะคันเดิมเพื่อเอาออกก่อน', 'bad'); refresh(); }; return b; }));
+  show(picked[0]); refresh();
+  action.onclick = async () => {
+    if (waiting || !Net.gm || !Net.up) return toast('ตรวจสอบการเชื่อมต่อ', 'bad'); if (picked.length !== 3 || same()) return; const set = picked.slice(), old = Net.lim().i;
+    if (!await ask('เปลี่ยนรถลิมิเต็ด?', set.map(k => CARS[k].n).join(' / ') + ' จะมาแทนชุดปัจจุบันทันที เริ่มนับ 10 วันใหม่', [['ยกเลิก', false], ['ยืนยันวางขาย', true, 'g']])) return;
+    if (cur !== 's-fleet' || !Net.gm || Net.lim().i !== old) return toast('รอบขายเปลี่ยนแล้ว กรุณาเลือกใหม่'); waiting = true; refresh();
+    try { await Net.publishCar(set.map(k => ids.indexOf(k))); toast('วางขาย 3 คันแล้ว', 'good'); }
+    catch (e) { console.warn('GM sale', e); const c = String(e.code || e.message || 'UNKNOWN').split(':')[0].toUpperCase().replaceAll('-', '_'); toast(c === 'GM_ONLY' ? 'บัญชีที่ออนไลน์อยู่ไม่มีสิทธิ์ GM' : c === 'READBACK' ? 'ยังยืนยันรถที่บันทึกไม่ได้ เปิดเมนูอีกครั้งเพื่อตรวจสอบ' : c.includes('PERMISSION_DENIED') ? 'Firebase ปฏิเสธการบันทึก กรุณา Publish กฎชุดล่าสุด' : !Net.up ? 'การเชื่อมต่อขาดหาย' : 'บันทึกไม่สำเร็จ • ' + c.slice(0, 45), 'bad'); }
+    finally { waiting = false; if (cur === 's-fleet') refresh(); }
+  };
+  gmSalePage.refresh = refresh;
+};
+UI['s-fleet'] = () => gmSalePage();
+{ const old = UI['s-gacha']; UI['s-gacha'] = function () { const r = old.apply(this, arguments); if (Gacha.kind === 'lim') $('godd').textContent = `โอกาสออกรถ ${Net.pct('lim')}% ต่อครั้ง สุ่มได้ 1 ใน 3 คัน เฉพาะคันที่ยังไม่มี ตู้นี้ไม่มีแต้มการันตี`; return r; }; }
+</script>
+<script>
 /* =====================================================================
    GM แอบดูห้อง และแกล้งผู้เล่น
    ===================================================================== */
@@ -4214,7 +4277,7 @@ const PRANKS = { up: ['ลอย', 'โดน GM เสกให้ลอย'], 
 const Prank = { g: null, to: -1, pick: false, at: 0, busy: false,
   open(g) { this.to = -1; this.pick = this.busy = false; this.g = g.spy && Net.gm ? g : null; $('prank').hidden = !this.g; $('hud').classList.toggle('spy', !!g.spy); if (this.g) $('prank').replaceChildren(); },
   shut() { this.g = null; $('prank').hidden = true; $('prank').replaceChildren(); $('hud').classList.remove('spy'); },
-  paint() { const g = this.g; if (!g || !g.S) return; const S = g.S, box = $('prank'), eye = h('small', '', S.bet ? 'ห้องเดิมพัน ดูได้อย่างเดียว แกล้งไม่ได้' : this.pick ? `ให้ ${S.units[this.to].n} ไปอยู่ข้าง ๆ ใคร?` : 'แอบดูอยู่ ผู้เล่นจะรู้ตอนโดนแกล้ง'); if (S.bet || S.over) return box.replaceChildren(eye);
+  paint() { const g = this.g; if (!g || !g.S) return; const S = g.S, box = $('prank'), eye = h('small', '', this.pick ? `ให้ ${S.units[this.to].n} ไปอยู่ข้าง ๆ ใคร?` : 'แอบดูอยู่ ผู้เล่นจะรู้ตอนโดนแกล้ง'); if (S.over) return box.replaceChildren(eye);
     if (!canPrank(S, this.to)) { this.to = -1; this.pick = false; } const row = h('div', 'pr1'), acts = h('div', 'pr2');
     row.append(...S.units.map((u, i) => { if (u.boss || !u.hp || (this.pick && i === this.to)) return ''; const b = h('button', 'prp' + (i === this.to ? ' on' : '')); b.append(face(u.ch), h('span', '', u.n)); b.disabled = !canPrank(S, i); b.onclick = () => { SFX.pop(); if (this.pick) return this.go('near', i); this.to = this.to === i ? -1 : i; V.look(i); this.paint(); }; return b; }).filter(Boolean));
     if (this.pick) { const b = h('button', 'btn sm w', 'ยกเลิก'); b.onclick = () => { SFX.click(); this.pick = false; this.paint(); }; acts.append(b); } else Object.keys(PRANKS).forEach(k => { const u = S.units[this.to], b = h('button', 'btn sm ' + { up: 'c', near: 'y', flip: 'v' }[k], PRANKS[k][0]); b.disabled = !u || (k === 'up' && !!u.fly) || (k === 'flip' && !!u.flip); b.onclick = () => { SFX.click(); if (k === 'near') { this.pick = true; return this.paint(); } this.go(k); }; acts.append(b); });
@@ -4246,7 +4309,7 @@ const News = { done: false, i: 0, t: 0, w: 0,
   /* รอหน้าหลักนิ่งและรู้รอบขายก่อน ถ้ากำลังเข้าห้องหรือมีกล่องอื่นอยู่ ค่อยขึ้นตอนกลับมาหน้าหลัก */
   come() { if (this.done || this.t) return; this.t = setTimeout(() => { this.t = 0; if (this.done || cur !== 's-home' || Net.code || !Net.me||Net.ticket?.()) return; if ($('ask').className || $('load').className) return this.come(); if (Net.ok && !Net.sale && this.w++ < 2) return this.come(); this.done = true; if (!this.muted()) this.open(); }, 900); },
   /* รถลิมิเต็ด: ใช้คันที่กำลังขาย ปิดขายแล้วไม่ต้องขึ้น */
-  list() { return NEWS.list.map(q => { if (!q.lim) return q; const L = Net.lim(), S = LIMIT.rounds[L.i].cars; if (L.left <= 0) return null; return Object.assign({}, q, { car: S[0], t: S.map(k => CARS[k].n).join(' / '), d: `ไม้ตาย${ULTRA[CARS[S[0]].us]} • เปลี่ยนรถทุก 10 วัน เหลือ ${Math.floor(L.left/86400000)} วัน ${Math.floor(L.left/3600000)%24} ชั่วโมง` }); }).filter(Boolean); },
+  list() { return NEWS.list.map(q => { if (!q.lim) return q; const L = Net.lim(), S = L.cars; if (L.left <= 0) return null; return Object.assign({}, q, { car: S[0], t: S.map(k => CARS[k].n).join(' / '), d: `ขายพร้อมกัน 3 คัน • เปลี่ยนชุดทุก 10 วัน เหลือ ${Math.floor(L.left/86400000)} วัน ${Math.floor(L.left/3600000)%24} ชั่วโมง` }); }).filter(Boolean); },
   open() { const L = this.list(); if (!L.length) return; const b = h('div', 'nb'), art = h('div', 'na'), tx = h('div', 'nt'), dots = h('div', 'nd'), ck = h('button', 'nk'), box = h('span', 'ck' + (this.muted() ? ' on' : '')), x = h('button', 'ib nwx'), end = h('button', 'btn w', 'ปิด'), prv = h('button', 'ib'), nxt = h('button', 'ib na2'), md = h('div', 'nwm'), ft = h('div', 'nf');
     [[x, 'menu', 'ปิด'], [prv, 'back', 'ก่อนหน้า'], [nxt, 'back', 'ถัดไป']].forEach(([e, i, n]) => { put2(e, ic(i)); e.setAttribute('aria-label', n); });
     ck.append(box, h('span', '', 'ไม่แสดงวันนี้')); ck.setAttribute('role', 'checkbox'); ck.setAttribute('aria-checked', String(this.muted())); ck.onclick = () => { SFX.click(); const on = !box.classList.contains('on'); box.classList.toggle('on', on); ck.setAttribute('aria-checked', String(on)); this.mute(on); };
