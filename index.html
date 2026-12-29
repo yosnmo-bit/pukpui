@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="build" content="1798554974409">
+<meta charset="utf-8"><meta name="build" content="1798584379335">
 <title>ปุกปุยตูมตาม</title>
 <meta name="description" content="เกมยิงปืนใหญ่ผลัดตาบนมือถือแนวนอน สัตว์น่ารัก 10 ตัวขับรถปืนใหญ่ 15 คัน ปรับมุม แรง และเผื่อลม มี 8 แผนที่ ไอเทม 10 ชนิด ท่าไม้ตายประจำรถ ห้องออนไลน์ 2-10 คน เล่นกับบอทได้ ตู้กาชา และโหมดซ้อมยิงเป้านิ่ง แนวเกม turn-based artillery">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
@@ -4687,7 +4687,7 @@ const TauntArt = (() => {
 /* ---------- ป้ายเยาะเย้ย: ป้ายเคลื่อนไหวผูกกับเสียงพูด 1 บทต่อ 1 เหตุการณ์ ทุกคนในห้องเห็นและได้ยิน ----------
    ไฟล์ชุด (.bin) = ความยาวหัว 4 ไบต์ + JSON + ภาพป้ายกับเสียง MP3 ต่อกัน โหลดเฉพาะเมื่อมีคนใส่ชุดนั้น */
 Gacha.taunt = 'rain';
-const TAUNT_PRI = { win: 10, lose: 9.5, start: 9, kill: 8, die: 7, ult: 6, low: 5, crit: 4, miss: 4, hurt: 3, shot: 2, s1: 2, s2: 2, turn: 1 };
+const TAUNT_PRI = { win: 10, lose: 9.5, start: 9, kill: 8, die: 7, ult: 6, low: 5, crit: 4, miss: 4, s2: 3.5, hurt: 3, turn: 1 };
 const Taunt = { packs: {}, wait: {}, cur: null, q: [], cand: [], low: {}, tn: -1,
   get voice() { try { return localStorage.getItem('pptt.tz') !== '0'; } catch (e) { return true; } },
   set voice(v) { try { localStorage.setItem('pptt.tz', v ? '1' : '0'); } catch (e) {} },
@@ -4719,9 +4719,9 @@ const Taunt = { packs: {}, wait: {}, cur: null, q: [], cand: [], low: {}, tn: -1
   play(tl) { clearTimeout(this.tt); const a = tl.act; this.hit = a && a.k === 's' && a.s > 0 && !a.w ? { by: tl.by, s: a.s, n: Battle.n } : null; },
   ev(e) { const S = V.S, H = this.hit; if (!S) return;
     if (e.k === 'ult') return this.say('ult', e.u);
-    if (e.k === 'fire') { if (H && !H.f && e.u === H.by) { H.f = 1; if (H.s < 3) this.say(H.s === 2 ? 's2' : (H.n + (Battle.m.seed >>> 3)) % 2 ? 's1' : 'shot', e.u); } return; }
+    if (e.k === 'fire') { if (H && !H.f && e.u === H.by) H.f = 1; return; }
     if (e.k === 'aeg') { if (H && !e.on && !e.off && e.u !== H.by) H.ok = 1; return; }
-    if (e.k === 'hp') { const u = S.units[e.u]; if (e.d >= 0) { if (e.hp > u.max / 2) this.low[e.u] = 0; return; } if (H && !e.poison && e.u !== H.by) { H.ok = 1; if (e.direct && e.actual > 0 && !H.c) { H.c = 1; this.say('crit', H.by); } } if (e.hp <= 0) return; if (e.hp <= u.max / 4 && !this.low[e.u]) { this.low[e.u] = 1; this.say('low', e.u); } else if (!e.poison && e.source !== e.u && !(H && H['h' + e.u])) { if (H) H['h' + e.u] = 1; this.say('hurt', e.u); } return; }
+    if (e.k === 'hp') { const u = S.units[e.u]; if (e.d >= 0) { if (e.hp > u.max / 2) this.low[e.u] = 0; return; } if (H && !e.poison && e.u !== H.by) { H.ok = 1; /* กระสุน 1-2 โดน: โดนตรง ๆ ใช้บทคริ โดนเฉียดหรือแรงระเบิดใช้บท s2  นัดละบทเดียว */ const T = performance.now(), dir = e.direct && e.actual > 0; if (dir && !H.c && (!H.h || T - H.h < 100)) { H.c = 1; this.say('crit', H.by); } else if (!dir && H.s < 3 && !H.c && !H.h) { H.h = T; this.say('s2', H.by); } } if (e.hp <= 0) return; if (e.hp <= u.max / 4 && !this.low[e.u]) { this.low[e.u] = 1; this.say('low', e.u); } else if (!e.poison && e.source !== e.u && !(H && H['h' + e.u])) { if (H) H['h' + e.u] = 1; this.say('hurt', e.u); } return; }
     if (e.k === 'die') { if (e.by !== undefined && e.by >= 0 && e.by !== e.u) this.say('kill', e.by); this.say('die', e.u); } },
   done(S) { const H = this.hit; this.hit = null; if (H && H.f && !H.ok && !S.over && S.units[H.by].hp > 0) this.say('miss', H.by); },
   /* จบเกม: คนชนะก่อน แล้วคนแพ้ ชุดเดียวกันหลายคนรวมเป็นรอบเดียว */
@@ -4747,7 +4747,7 @@ function revealTaunt(id) { return new Promise(ok => { const b = h('div', 'bx rv'
   $('gtab').replaceChildren(...Object.keys(BOOTH).map(k => { const b = h('button', 'btn sm ' + (k === 'taunt' ? 'on b' : '') + (k === 'lim' ? ' lm' : '')); put2(b, ic(k === 'skin' ? 'skin' : 'gacha'), BOOTH[k].n); b.onclick = () => { if (Gacha.spin || performance.now() - Gacha.t0 < 1500) return; SFX.click(); Gacha.kind = k; UI['s-gacha'](); }; return b; }));
   $('gcars').className = 'gcs tz2'; $('gcars').replaceChildren(...TAUNT_IDS.map(k => { const T = TAUNTS[k], on = Gacha.taunt === k, e = h('div', 'gc tzc ' + k + (on ? ' on' : '') + (own(k) ? ' own' : '')), a = h('button', 'tzk'), f = h('div', 'tzf'), l = h('button', 'btn sm w', 'ฟังตัวอย่าง'); e.style.setProperty('--r', on ? '#ffb400' : '#b9a6c8'); e.style.setProperty('--r2', on ? '#ffd21f' : '#e6dcee'); a.setAttribute('aria-pressed', String(on)); a.append(tauntPic(k), h('b', '', T.n), h('small', '', own(k) ? m.ta === k ? 'ใส่อยู่' : 'มีแล้ว' : on ? 'กำลังลุ้นชุดนี้' : 'แตะเพื่อเลือกลุ้น')); a.onclick = () => { if (Gacha.spin) return; SFX.pop(); Gacha.taunt = k; UI['s-gacha'](); };
     l.onclick = () => { if (!Gacha.spin) Taunt.demo(k); }; f.append(l); if (own(k)) { const w = h('button', 'btn sm ' + (m.ta === k ? 'k' : 'g'), m.ta === k ? 'ถอด' : 'ใส่'); w.onclick = async () => { if (Net.code && Net.mine && Net.mine.r) return toast('กดยกเลิกพร้อมก่อน ถึงจะเปลี่ยนป้ายได้', 'bad'); SFX.item(); w.disabled = true; await wearTaunt(m.ta === k ? null : k); if (cur === 's-gacha') UI['s-gacha'](); }; f.append(w); } e.append(a, f); return e; }));
-  $('gbar').parentNode.style.display = 'none'; $('gpts').textContent = ''; $('ghow').textContent = 'ป้ายกับเสียงพูด 14 บท ขึ้นเองตามเหตุการณ์ในเกม ได้ยินทั้งห้อง'; $('godd').textContent = `ลุ้นชุด${TAUNTS[Gacha.taunt].n} โอกาส 0.5% ต่อครั้ง ตู้นี้ไม่มีการันตี`;
+  $('gbar').parentNode.style.display = 'none'; $('gpts').textContent = ''; $('ghow').textContent = 'ป้ายกับเสียงพูด 12 บท ขึ้นเองตามเหตุการณ์ในเกม ได้ยินทั้งห้อง'; $('godd').textContent = `ลุ้นชุด${TAUNTS[Gacha.taunt].n} โอกาส 0.5% ต่อครั้ง ตู้นี้ไม่มีการันตี`;
   const b = $('gspin'), x = $('gten'), has = own(Gacha.taunt), busy = Gacha.spin; b.className = 'btn y'; b.disabled = busy || has; has ? put2(b, TAUNT_IDS.every(own) ? 'ได้ครบทุกชุดแล้ว' : 'มีชุดนี้แล้ว เลือกอีกชุด') : put2(b, 'สุ่ม 1 ครั้ง', ic('coin'), money(G.cost)); x.style.display = has ? 'none' : ''; x.disabled = busy; if (!busy) put2(x, `สุ่ม ${GACHA.many} ครั้ง`, ic('coin'), money(G.cost * GACHA.many));
   x.onclick = () => { Taunt.stop(); gachaMany('taunt'); };
   b.onclick = async () => { if (Gacha.spin || performance.now() - Gacha.t0 < 1500) return; if (!Net.ok) return toast('ต้องต่อ Firebase ก่อนถึงจะสุ่มได้', 'bad'); if (Net.lucky('taunt')) return gachaPrize('taunt'); if (m.coin < G.cost) return toast(`เงินไม่พอ ขาดอีก ${money(G.cost - m.coin)}`, 'bad'); Taunt.stop(); Gacha.spin = true; b.disabled = x.disabled = true; SFX.crank(); const t0 = performance.now(); let win; try { win = await Net.spin('taunt'); } catch (e) { console.warn(e); Gacha.spin = false; UI['s-gacha'](); return toast('สุ่มไม่สำเร็จ ถ้าเงินพอ ให้ตรวจว่าวางกฎ (Rules) ชุดใหม่แล้ว', 'bad'); }
