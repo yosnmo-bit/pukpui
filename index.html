@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="build" content="1798538636419">
+<meta charset="utf-8"><meta name="build" content="1798540950755">
 <title>ปุกปุยตูมตาม</title>
 <meta name="description" content="เกมยิงปืนใหญ่ผลัดตาบนมือถือแนวนอน สัตว์น่ารัก 10 ตัวขับรถปืนใหญ่ 15 คัน ปรับมุม แรง และเผื่อลม มี 8 แผนที่ ไอเทม 10 ชนิด ท่าไม้ตายประจำรถ ห้องออนไลน์ 2-10 คน เล่นกับบอทได้ ตู้กาชา และโหมดซ้อมยิงเป้านิ่ง แนวเกม turn-based artillery">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
@@ -216,6 +216,8 @@ canvas{display:block}.sp{flex:1}
 #modeDeck .beastTile b{font-size:1.56rem}.beastTile em{background:var(--mc);color:#17132e;border-radius:2rem;padding:.4rem 1rem;margin-top:.6rem;font-weight:900}.beastTile:disabled em{opacity:.45}
 #modeStatus{position:absolute;top:5.8rem;left:50%;transform:translateX(-50%);color:#fff3b3;background:#151029e6;padding:.25rem 1rem;border-radius:1rem;font:700 1.16rem Kanit;white-space:nowrap;pointer-events:auto;z-index:3}
 #modeStatus button{margin-left:1rem}
+.seat .myst{position:relative;width:13rem;height:8.4rem;margin-bottom:-.3rem;flex:none}.seat .myst canvas{position:absolute;left:50%;top:0;width:5.2rem;height:5.2rem;margin:0;transform:translateX(-50%)}.seat .myst b{position:absolute;left:1.6rem;right:1.6rem;bottom:1.3rem;height:3.6rem;border:.26rem solid var(--ink);border-radius:1.5rem 1.5rem .9rem .9rem;background:linear-gradient(#7a55e8,#3b2385);color:#ffde4a;font:italic 900 2.5rem/2.9rem Kanit;letter-spacing:.2rem;text-align:center}.seat .myst::before,.seat .myst::after{content:'';position:absolute;z-index:1;bottom:0;width:2rem;height:2rem;box-sizing:border-box;border-radius:50%;background:#c9c2e6;border:.55rem solid var(--ink)}.seat .myst::before{left:2.9rem}.seat .myst::after{right:2.9rem}
+#prank.lite{pointer-events:none;min-width:0;padding:.5rem 1.4rem}#prank.lite small{font-size:1.25rem}
 #wind #modeStatus{left:calc(100% + .7rem);top:0;transform:none;height:2.3rem;align-items:center;font:700 1.16rem/1 Kanit}#wind #modeStatus:not([hidden]){display:flex}
 #rseats.large{grid-template-columns:repeat(5,minmax(0,1fr))}#rseats.large .nm{font-size:1rem;max-width:100%}#rseats.large canvas{max-width:100%}
 #erk{bottom:1rem;overflow-y:auto}#erk .rr{flex-shrink:0}
@@ -651,7 +653,7 @@ const CARS = {
   fenix: { n: 'วิหคเพลิงอมตะ', r: 'prism', gacha: 2, ae: 1, us: 'rebirth', price: 0, hp: 1700, mv: 140, ang: [5, 85], pv: [28, -38], len: 40, c: ['#ff5a1c', '#ffd84a'],
     s: [['ขนนกเพลิง', 'ปักแล้วไฟลุกที่พื้น เผาซ้ำ 3 จังหวะ'], ['ไข่สุริยะ', 'ไข่ไฟแตกเป็นนกไฟ 3 ตัว พุ่งหาศัตรู'], ['วิหคคืนชีพ', 'นกไฟยักษ์โฉบทิ้งทางไฟ ต้องโดนศัตรูถึงได้สิทธิ์ เก็บไว้จนตาย ฟื้น HP 50% ได้ครั้งเดียวต่อเกม']] },
   yuki: { n: 'จักรพรรดิน้ำแข็ง', r: 'prism', gacha: 2, ae: 1, us: 'ice', price: 0, hp: 1750, mv: 140, ang: [5, 84], pv: [28, -38], len: 40, c: ['#3aa8ff', '#d8f6ff'],
-    s: [['ลิ่มเหมันต์', 'ปักแล้วผลึกน้ำแข็งแทงขึ้นจากพื้นซ้ำ 3 จุด'], ['ฝูงหมาป่าหิมะ', 'หมาป่าวิญญาณ 3 ตัว กระโจนหาศัตรู'], ['จันทร์เสี้ยวเยือกแข็ง', 'หมาป่ายักษ์หอนเรียกพายุ คนโดนตาหน้าเดินไม่ได้ และยิงแล้วกระสุนสลายกลางอากาศ']] },
+    s: [['ลิ่มเหมันต์', 'ปักแล้วผลึกน้ำแข็งแทงขึ้นจากพื้นซ้ำ 3 จุด'], ['ฝูงหมาป่าหิมะ', 'หมาป่าวิญญาณ 3 ตัว กระโจนหาศัตรู'], ['จันทร์เสี้ยวเยือกแข็ง', 'หมาป่ายักษ์หอนเรียกพายุ คนโดนตาหน้าเดินไม่ได้ กระสุนและไม้ตายสลายหมด']] },
   umbra: { n: 'จอมมารเงา', r: 'prism', gacha: 2, ae: 1, us: 'hex', price: 0, hp: 1700, mv: 150, ang: [6, 85], pv: [28, -38], len: 40, c: ['#6a1fd0', '#b8ff3a'],
     s: [['เคียวเกี่ยววิญญาณ', 'ฟันโดนแล้วเคียวเงาวนกลับมาฟันซ้ำ'], ['ดวงวิญญาณอาฆาต', 'วิญญาณ 4 ดวง ลอยตามศัตรู'], ['ประตูนรกคำสาป', 'ฟันกากบาท คนโดนตาหน้ายิง MISS ไม่มีดาเมจ และสลายบัฟคืนชีพทั้งเกม']] },
   posei: { n: 'เทพสมุทรไตรศูล', r: 'prism', gacha: 2, ae: 1, us: 'tide', price: 0, hp: 1850, mv: 125, ang: [6, 82], pv: [28, -38], len: 40, c: ['#0a7ad8', '#ffd24a'],
@@ -667,7 +669,7 @@ const FREE_CAR = 'sun';
 /* โล่สีรุ้ง: โอกาสได้ตอนยิง และดาเมจที่รับแทนเลือดได้ (อยู่ถึงตาหน้าของตัวเอง ไม่ทับซ้อน) */
 const AEGIS = { p: 0.2, hp: 500 };
 /* ความสามารถพิเศษของไม้ตายรถสีรุ้ง: ghost = ล่องหนจนถึงตาหน้าของตัวเอง, stun = คนที่โดนข้ามตาถัดไป, steal = ฟื้นครึ่งหนึ่งของ HP สูงสุดเมื่อใช้, ice = ตาหน้าเดินไม่ได้และกระสุนสลายกลางอากาศ, hex = ตาหน้ายิงโดนแต่ดาเมจ 0 และตัดคืนชีพของศัตรูที่โดน, tide = ซัดกระเด็นไกล, sunder = ทำลายโล่และเกราะก่อนคิดดาเมจ, rebirth = ไม้ตายโดนศัตรูแล้วเก็บสิทธิ์จนตาย ฟื้นเลือด 50% เกมละครั้ง */
-const ULTRA = { ghost: 'ล่องหน 1 เทิร์น', stun: 'สตั้น 1 เทิร์น', steal: 'ฟื้น 50% ของ HP สูงสุด', rebirth: 'คืนชีพ 1 ครั้ง HP 50%', ice: 'แช่แข็ง กระสุนสลาย 1 เทิร์น', hex: 'คำสาปยิง MISS 1 เทิร์น + ตัดคืนชีพ', tide: 'ซัดกระเด็นไกล', sunder: 'ทำลายโล่และเกราะ' }, DRACO_HEAL = 0.5;
+const ULTRA = { ghost: 'ล่องหน 1 เทิร์น', stun: 'สตั้น 1 เทิร์น', steal: 'ฟื้น 50% ของ HP สูงสุด', rebirth: 'คืนชีพ 1 ครั้ง HP 50%', ice: 'แช่แข็ง กระสุนและไม้ตายสลาย 1 เทิร์น', hex: 'คำสาปยิง MISS 1 เทิร์น + ตัดคืนชีพ', tide: 'ซัดกระเด็นไกล', sunder: 'ทำลายโล่และเกราะ' }, DRACO_HEAL = 0.5;
 
 /* ตู้กาชา: many = จำนวนครั้งของปุ่มสุ่มรวด (ราคา โอกาส และแต้มอยู่ใน BOOTH) */
 const GACHA = { many: 10 };
@@ -1058,7 +1060,7 @@ function newState(m) { setWorld(m.map);
   else S.order = shuffle(idx.slice(), R);
   if (S.practice) { seats = S.units.map((_, i) => i); S.order = [0]; }
   seats.forEach((ui, k) => { const u = S.units[ui]; u.x = spots[k][0]; u.y = spots[k][1]; u.dir = u.x < W / 2 ? 1 : -1; });
-  S.ptr = 0; S.cur = S.order[0]; S.turn = 1; S.wind = gust(R); S.units[S.cur].ult = Math.min(100, S.units[S.cur].ult + ULT_PER_TURN);
+  S.ptr = 0; S.rc = 1; S.cur = S.order[0]; S.turn = 1; S.wind = gust(R); S.units[S.cur].ult = Math.min(100, S.units[S.cur].ult + ULT_PER_TURN);
   initSpecial(S,m);return S; }
 
 /* ---------- กระสุนของรถแต่ละคัน ----------
@@ -1288,7 +1290,7 @@ function applyAct(S, act) { setWorld(S.map);
     u.dir = act.d < 0 ? -1 : 1; m.e('ready', { u: i, x: u.x, y: u.y, dir: u.dir, a: act.a, s, it }); got.forEach(b => m.open(b, i));
     if (it) m.e('item', { u: i, i: it }, 30); if (it === 'heal') m.heal(i, 260); if (it === 'shield') { u.shield = 1; m.e('stat', { u: i, s: 'shield' }); } if (it === 'armor') { u.armor = 2; m.e('stat', { u: i, s: 'armor', n: 2 }); } if (it === 'fan') { S.wind = -S.wind; m.e('wind', { w: S.wind }); } if (it === 'chili') m.mul *= 1.35; if (it === 'big') m.rm = 1.4;
     m.t = it ? 26 : 10; m.isUlt = s === 3; m.fiz = !!u.ice; m.miss = !!u.hex;
-    if (s === 3) { u.nu++; u.ult = 0; m.e('ult', { u: i }); if (CARS[u.c].us === 'steal') m.heal(i, u.max * DRACO_HEAL); if (CARS[u.c].us === 'ghost') m.at(30, () => { if (!u.hp) return; u.ghost = 1; u.push = 0; m.e('stat', { u: i, s: 'ghost' }); });  }
+    if (s === 3) { u.nu++; u.ult = 0; m.e('ult', { u: i }); /* โดนแช่แข็ง: ไม้ตายสลายทั้งท่า รวมผลที่ได้ตอนกดใช้ */ if (CARS[u.c].us === 'steal' && !m.fiz) m.heal(i, u.max * DRACO_HEAL); if (CARS[u.c].us === 'ghost' && !m.fiz) m.at(30, () => { if (!u.hp) return; u.ghost = 1; u.push = 0; m.e('stat', { u: i, s: 'ghost' }); });  }
     if (wp) { m.e('item', { u: i, i: 'warp' }, 20); const f = { k: 'warp', st: 'warp', r: 0, d: 0, b: '_warp' }; m.fire(act, f, 1); }
     else if (it === 'swap') m.fire(act, { k: 'swap', st: 'warp', r: 0, d: 0, b: '_swap' }, 1);
     else { const def = SHOT[u.c][s - 1]; if(S.effect===4)m.mul*=2;
@@ -1326,14 +1328,17 @@ function instantDrop(S,m){
  for(const e of changes)if(e.k==='carve'||e.k==='shaft')m.ev.push({...e,t:start,q:0})
  m.t=m.end=start
 }
+/* โหมดทีม: ตาถัดไปเป็นของอีกทีมเสมอ แต่ละทีมวนคนของตัวเองตามลำดับ (ล่าบอสไม่ใช้) */
+function nextTeam(S) { if (S.mode !== 'team' || S.kind === 'raid' || S.practice) return false; const n = S.order.length, t = S.units[S.cur].t; if (!S.tp) S.tp = {}; S.tp[t] = S.ptr;
+  for (let i = 1, p = S.tp[1 - t] === undefined ? S.ptr : S.tp[1 - t]; i <= n; i++) { const q = (p + i) % n, u = S.units[S.order[q]]; if (u.hp && u.t !== t) { S.ptr = q; return true; } } return false; }
 function finish(S, m, next) { rise(S, m);
   if (S.practice) { S.units.forEach((u, i) => { if (i) u.stun = u.ice = u.hex = 0; if (i && !u.hp) { const R = rng(S.seed + S.turn * 31 + i), L = groundSpots(S).filter(q => Math.abs(q[0] - S.units[0].x) > 260); const q = L.length ? L[Math.floor(R() * L.length)] : [W / 2, 100]; Object.assign(u, { x: q[0], y: q[1], hp: u.max, poison: 0, freeze: 0, push: 0, vy: 0 }); m.e('respawn', { u: i, x: u.x, y: u.y }, 30); } }); const u = S.units[0]; if (!u.hp) { const L = groundSpots(S), q = L.length ? L[Math.floor(L.length / 4)] : [W / 2, 100]; Object.assign(u, { hp: u.max, x: q[0], y: q[1], vy: 0, push: 0 }); m.e('respawn', { u: 0, x: u.x, y: u.y }, 30); } }
   if (S.box.length) settleBoxes(S, m); if (checkOver(S) || !next) return; if (S.ev && S.turn % S.ev === 0) { instantDrop(S,m); if (checkOver(S)) return; }
   for (let guard = 0; guard < 40; guard++) { const pu = S.units[S.cur]; if (pu.hex && next) m.e('stat', { u: S.cur, s: 'unhex' }); pu.frozen = false; pu.ice = pu.hex = pu.fu = pu.fx = 0; if (pu.fly || pu.flip) unprank(S, m, S.cur);
-    S.lastPtr=S.ptr;do { S.ptr = (S.ptr + 1) % S.order.length; } while (!S.units[S.order[S.ptr]].hp);
+    S.lastPtr=S.ptr; const duel = nextTeam(S); if (!duel) do { S.ptr = (S.ptr + 1) % S.order.length; } while (!S.units[S.order[S.ptr]].hp);
     if (!S.practice && S.turn >= S.order.length * MAX_ROUNDS) { S.capped = 'round'; if(S.kind==='raid')S.over={t:1};else byHp(S); return; }
     S.cur = S.order[S.ptr]; S.turn++; m.src = S.cur; const u = S.units[S.cur], R = rng(S.seed + S.turn * 104729); S.wind = gust(R);
-    if(S.kind==='chaos'){if(S.ptr<=S.lastPtr)chaosRound(S,m);if(S.effect===0)S.wind*=3}
+    if(S.kind==='chaos'){if(duel?S.rc>=alive(S).length:S.ptr<=S.lastPtr){S.rc=0;chaosRound(S,m)}S.rc++;if(S.effect===0)S.wind*=3}
     u.ult = S.practice ? 100 : Math.min(100, u.ult + ULT_PER_TURN); /* โล่สีรุ้งอยู่ถึงตาหน้าของตัวเอง */ if (u.ae && !S.practice) { u.ae = 0; m.e('aeg', { u: S.cur, v: 0, off: 1 }, 20); } if (u.shield) { u.shield--; if (!u.shield) m.e('stat', { u: S.cur, s: 'unshield' }); } if (u.armor) { u.armor--; m.e('stat', { u: S.cur, s: 'armor', n: u.armor }); } u.frozen = u.freeze > 0; u.freeze = 0; if (u.ghost) reappear(S, m, S.cur);
     if (u.poison && !S.practice) { u.poison--; const d = Math.min(u.hp, m.soak(S.cur, 60)); u.hp -= d; if (d) m.e('hp', { u: S.cur, d: -d, hp: u.hp, poison: 1 }, 40); m.t += 30; if (!u.hp) { m.kill(S.cur, 'poison'); rise(S, m); if (!u.hp) { if (checkOver(S)) return; continue; } } }
 
@@ -4116,10 +4121,10 @@ const Net = (() => {
   /* ---------- การแข่ง: ทุกคำสั่งต่อท้ายใน log ลำดับละ 1 ครั้ง ---------- */
   z.start = m => { const b = 'rooms/' + z.code + '/', q = { [b + 'match']: JSON.stringify(m), [b + 'log']: null, [b + 'aim']: null, [b+'meta/mid']:m.id,[b+'meta/pvp']:normalCash(m)?Object.fromEntries(m.units.map(p=>[p.u,m.id])):null,[b + 'meta/st']: 'play' }; if (m.bet) q[`bets/${m.bet.id}/s`] = D.serverTimestamp(); return D.update(R(), q); };
   z.listen = (mid, fn) => { if (logOff) logOff(); logOff = D.onChildAdded(R(`rooms/${z.spy || z.code}/log/${mid}`), s => { const v = s.val(); /* k ที่กฎตรวจแล้วเท่านั้น กันคนแอบใส่คำสั่งแกล้งของ GM */ fn(+s.key, Object.assign(JSON.parse(v.j), { k: v.k })); }); };
-  /* GM ดูห้องที่กำลังแข่งโดยไม่เข้าไปนั่ง: อ่านอย่างเดียว ไม่มีชื่อในห้อง */
+  /* ดูห้องที่กำลังแข่งโดยไม่เข้าไปนั่ง: อ่านอย่างเดียว ไม่มีชื่อในห้อง (แกล้งได้เฉพาะ GM) */
   let spyOffs = []; z.spy = null;
   z.unspy = () => { spyOffs.forEach(f => f()); spyOffs = []; if (z.spy && logOff) { logOff(); logOff = null; } z.spy = null; };
-  z.peek = async code => { if (!z.gm || z.code) return null; z.unspy(); const [a, b] = await Promise.all([D.get(R(`rooms/${code}/meta`)), D.get(R(`rooms/${code}/match`))]), t = a.val(), m = b.exists() ? JSON.parse(b.val()) : null; if (!t || t.st !== 'play' || !m || m.id !== t.mid || m.units.some(q => q.u === z.uid)) return null; z.spy = code; let last = null;
+  z.peek = async code => { if (!z.uid || z.code) return null; z.unspy(); const [a, b] = await Promise.all([D.get(R(`rooms/${code}/meta`)), D.get(R(`rooms/${code}/match`))]), t = a.val(), m = b.exists() ? JSON.parse(b.val()) : null; if (!t || t.st !== 'play' || !m || m.id !== t.mid || m.units.some(q => q.u === z.uid)) return null; z.spy = code; let last = null;
     spyOffs = [D.onValue(R(`rooms/${code}/meta`), s => { if (!s.exists() && z.spy === code && z.onGone) z.onGone('ห้องนี้ปิดแล้ว'); }), D.onValue(R(`rooms/${code}/aim`), s => { const v = s.val(); if (v && z.onAim) z.onAim(v); }), D.onValue(R(`rooms/${code}/emo`), s => { const v = s.val() || {}; if (last) Object.keys(v).forEach(u => { if (!last[u] || last[u].at !== v[u].at) z.onEmo && z.onEmo(u, v[u].e); }); last = v; }, () => {})]; return m; };
   z.push = async (mid, n, act) => { try { const r = await D.runTransaction(R(`rooms/${z.spy || z.code}/log/${mid}/${n}`), c => c === null ? { u: act.u, k: act.k, j: JSON.stringify(act) } : undefined, { applyLocally: false }); return r.committed; } catch (e) { return false; } };
   z.aim = a => { if (z.code) D.set(R(`rooms/${z.code}/aim`), Object.assign({ u: z.uid }, a)).catch(() => {}); };
@@ -4267,6 +4272,13 @@ gmSalePage = function () {
   gmSalePage.refresh = refresh;
 };
 UI['s-fleet'] = () => gmSalePage();
+/* ห้องก่อนเล่น (ปกติ / เดิมพัน / มหาปั่น): รถคนอื่นขึ้น ??? เห็นจริงตอนเข้าเกม  รถตัวเองยังเห็น  ห้องล่าบอสโชว์ตามเดิม */
+{ const old = UI['s-room']; UI['s-room'] = function () { const out = old.apply(this, arguments), r = Net.room; if (!r || !r.meta || r.meta.kind === 'raid') return out;
+  const L = Net.order().slice(0, MAX_PLAYERS), E = $('rseats').children; let n = 0;
+  L.forEach((k, i) => { const e = E[i], p = r.p[k]; if (!e || !p || k === Net.uid || e.dataset.hid) return; const c = e.firstElementChild; if (!c || c.tagName !== 'CANVAS') return; e.dataset.hid = 1; n++;
+    const b = h('div', 'myst'); b.append(face(CHAR[p.ch] ? p.ch : 'ham'), h('b', '', '???')); b.setAttribute('aria-label', 'ยังไม่เปิดเผยรถ'); c.replaceWith(b); });
+  if (n) LIVE.forEach(q => { if (!q.c.isConnected) LIVE.delete(q); }); return out; }; }
+
 { const old = UI['s-gacha']; UI['s-gacha'] = function () { const r = old.apply(this, arguments); if (Gacha.kind === 'lim') $('godd').textContent = `โอกาสออกรถ ${Net.pct('lim')}% ต่อครั้ง สุ่มได้ 1 ใน 3 คัน เฉพาะคันที่ยังไม่มี ตู้นี้ไม่มีแต้มการันตี`; return r; }; }
 </script>
 <script>
@@ -4275,9 +4287,9 @@ UI['s-fleet'] = () => gmSalePage();
    ===================================================================== */
 const PRANKS = { up: ['ลอย', 'โดน GM เสกให้ลอย'], near: ['ย้ายไปหา…', 'โดน GM จับย้ายที่'], flip: ['หงายรถ', 'โดน GM จับหงายรถ'] };
 const Prank = { g: null, to: -1, pick: false, at: 0, busy: false,
-  open(g) { this.to = -1; this.pick = this.busy = false; this.g = g.spy && Net.gm ? g : null; $('prank').hidden = !this.g; $('hud').classList.toggle('spy', !!g.spy); if (this.g) $('prank').replaceChildren(); },
+  open(g) { this.to = -1; this.pick = this.busy = false; this.g = g.spy ? g : null; $('prank').hidden = !this.g; $('prank').classList.toggle('lite', !Net.gm); $('hud').classList.toggle('spy', !!g.spy); if (this.g) $('prank').replaceChildren(); },
   shut() { this.g = null; $('prank').hidden = true; $('prank').replaceChildren(); $('hud').classList.remove('spy'); },
-  paint() { const g = this.g; if (!g || !g.S) return; const S = g.S, box = $('prank'), eye = h('small', '', this.pick ? `ให้ ${S.units[this.to].n} ไปอยู่ข้าง ๆ ใคร?` : 'แอบดูอยู่ ผู้เล่นจะรู้ตอนโดนแกล้ง'); if (S.over) return box.replaceChildren(eye);
+  paint() { const g = this.g; if (!g || !g.S) return; const S = g.S, box = $('prank'); if (!Net.gm) { const live = S.units.filter(u => u.hp && !u.boss).length, all = S.units.filter(u => !u.boss).length; return box.replaceChildren(h('small', '', S.over ? 'จบเกมแล้ว' : `กำลังชม • ตาที่ ${S.turn} จากไม่เกิน ${S.order.length * MAX_ROUNDS} • เหลือ ${live}/${all} คน`)); } const eye = h('small', '', this.pick ? `ให้ ${S.units[this.to].n} ไปอยู่ข้าง ๆ ใคร?` : 'แอบดูอยู่ ผู้เล่นจะรู้ตอนโดนแกล้ง'); if (S.over) return box.replaceChildren(eye);
     if (!canPrank(S, this.to)) { this.to = -1; this.pick = false; } const row = h('div', 'pr1'), acts = h('div', 'pr2');
     row.append(...S.units.map((u, i) => { if (u.boss || !u.hp || (this.pick && i === this.to)) return ''; const b = h('button', 'prp' + (i === this.to ? ' on' : '')); b.append(face(u.ch), h('span', '', u.n)); b.disabled = !canPrank(S, i); b.onclick = () => { SFX.pop(); if (this.pick) return this.go('near', i); this.to = this.to === i ? -1 : i; V.look(i); this.paint(); }; return b; }).filter(Boolean));
     if (this.pick) { const b = h('button', 'btn sm w', 'ยกเลิก'); b.onclick = () => { SFX.click(); this.pick = false; this.paint(); }; acts.append(b); } else Object.keys(PRANKS).forEach(k => { const u = S.units[this.to], b = h('button', 'btn sm ' + { up: 'c', near: 'y', flip: 'v' }[k], PRANKS[k][0]); b.disabled = !u || (k === 'up' && !!u.fly) || (k === 'flip' && !!u.flip); b.onclick = () => { SFX.click(); if (k === 'near') { this.pick = true; return this.paint(); } this.go(k); }; acts.append(b); });
@@ -4292,10 +4304,10 @@ function prankFx(V, e) { const v = V.U[e.u], F = V.F, u = V.S.units[e.u]; if (PR
 /* ท่าตอนโดนแกล้ง: ลอยห้อยลูกโป่ง หงายล้อชี้ฟ้า */
 function prankPose(c, v, t) { if (v.fy > .02) { const b = Math.sin(t * 2.4 + v.ph) * 6 * v.fy; c.translate(0, b); [[-26, -150, '#ff5f8a'], [4, -170, '#ffd23a'], [32, -148, '#4fc8ff']].forEach(([x, y, col], i) => { const s = v.fy, X = x + Math.sin(t * 1.7 + i) * 5, Y = -60 + (y + 60) * s; line(c, 1.8, INK, 0, -44, X, Y + 20 * s); toy(c, E(X, Y, 17 * s, 20 * s), col, 2.4); }); c.rotate(Math.sin(t * 1.9 + v.ph) * .07 * v.fy); }
   if (v.fl > .01) { c.translate(0, -42); c.rotate(Math.PI * v.fl + (v.fl > .9 ? Math.sin(t * 5) * .07 : 0)); c.translate(0, 42); } }
-/* หน้าหลัก: GM แตะห้องที่กำลังแข่งแล้วเข้าไปดูได้ */
+/* หน้าหลัก: แตะห้องที่กำลังแข่งแล้วเข้าไปดูได้ */
 async function spyRoom(c) { if (!Net.up) return toast('กำลังเชื่อมต่อ ลองอีกครั้ง', 'bad'); const m = await safe(() => Net.peek(c), 'เข้าไปดูไม่สำเร็จ'); if (m === null) return toast('ห้องนี้จบเกมแล้ว', 'bad'); if (!m) return; if (cur !== 's-home') return Net.unspy(); Battle.start(m, { uid: Net.uid, spy: true }); }
-$('hrooms').addEventListener('click', e => { const b = e.target.closest('.fr'), q = b && Net.gm && Net.lobby[b.dataset.c]; if (!q || q.st !== 'play') return; e.stopPropagation(); e.preventDefault(); SFX.click(); spyRoom(b.dataset.c); }, true);
-new MutationObserver(() => { if (Net.gm) $('hrooms').querySelectorAll('.fr').forEach(b => { const q = Net.lobby[b.dataset.c]; if (q && q.st === 'play') { b.classList.remove('off'); b.querySelector('.jn').textContent = 'เข้าไปดู'; } }); }).observe($('hrooms'), { childList: true });
+$('hrooms').addEventListener('click', e => { const b = e.target.closest('.fr'), q = b && Net.uid && Net.lobby[b.dataset.c]; if (!q || q.st !== 'play') return; e.stopPropagation(); e.preventDefault(); SFX.click(); spyRoom(b.dataset.c); }, true);
+new MutationObserver(() => { if (Net.uid) $('hrooms').querySelectorAll('.fr').forEach(b => { const q = Net.lobby[b.dataset.c]; if (q && q.st === 'play') { b.classList.remove('off'); b.querySelector('.jn').textContent = Net.gm ? 'เข้าไปดู' : 'เข้าชม'; } }); }).observe($('hrooms'), { childList: true });
 /* ชื่อขั้นดาวในโรงรถ: รถ 8 คันที่ใช้ StarFX */
 const STAR_NAME = ['ล้อสุริยะ', 'หางดาวตก', 'สัญลักษณ์โคจร', 'ปีกแสง', 'มงกุฎและวงเวท'];
 new MutationObserver(() => { if (StarFX.ids.includes(Me().car)) [...$('starSteps').children].forEach((b, i) => { b.querySelector('span').textContent = STAR_NAME[i]; }); }).observe($('starSteps'), { childList: true });
@@ -4477,7 +4489,7 @@ const HUD = {
 
 const Battle = { on: false, last: null,
   start(m, o) { this.m = m; this.o = o; this.S = newState(m); this.me = m.units.findIndex(u => u.u === o.uid); this.online = !o.practice;this.quitting=false;this.absent=new Map();$('retryPlay').hidden=true;this.spy = !!o.spy; this.hold = null; Prank.open(this); if(this.online&&!o.spy)Net.rememberMatch(m.id); this.log = {}; this.n = 0; this.busy = false; this.I = null; this.pend = null; this.sent = -1; this.over = false; this.on = true; this.turnAt = 0; this.ready = false; this.lastAng = 45; this.lastS = 1; this.lastPow = 0; HUD.hush(); this.emos = {}; this.emoT = 0; $('emos').className = ''; this.guess = null; this.hush2(); this.late = false; this.last = m.id; this.paid = null; this.brain = null; this.retry = 0; this.lock = Net.gm && aimLock();liveAim(this);
-    if (!V) { V = new View($('stage')); } V.lite = Opt.gfx !== 'high' || View0.w * View0.dpr > 2600; V.size(View0.w, View0.h, View0.dpr); go('hud', true); V.noRadar = false; V.load(this.S, this.me); HUD.build(this.S, this.me); this.setup(); this.show(false); $('wait').style.display = 'none'; SFX.play('war'); HUD.banner(o.trial?'ทดลอง • ไม่บันทึกรางวัล':o.practice ? 'ซ้อมยิง' : o.spy ? 'แอบดูอยู่' : 'เริ่มแข่ง!', '#ff2e43'); if (m.rt && this.me >= 0) toast(`สุ่มได้${TEAM[m.units[this.me].t].n}`, 'good'); if(this.online&&!Net.up)linkStatus(false);if (this.online) Net.listen(m.id, (n, a) => { if (this.last !== m.id) return; this.log[n] = a; this.pump(); }); clearTimeout(this.st); this.st = setTimeout(() => { this.ready = true; this.pump() || this.turn(); }, 1300); },
+    if (!V) { V = new View($('stage')); } V.lite = Opt.gfx !== 'high' || View0.w * View0.dpr > 2600; V.size(View0.w, View0.h, View0.dpr); go('hud', true); V.noRadar = false; V.load(this.S, this.me); HUD.build(this.S, this.me); this.setup(); this.show(false); $('wait').style.display = 'none'; SFX.play('war'); HUD.banner(o.trial?'ทดลอง • ไม่บันทึกรางวัล':o.practice ? 'ซ้อมยิง' : o.spy ? Net.gm ? 'แอบดูอยู่' : 'เข้าชมแมตช์' : 'เริ่มแข่ง!', '#ff2e43'); if (m.rt && this.me >= 0) toast(`สุ่มได้${TEAM[m.units[this.me].t].n}`, 'good'); if(this.online&&!Net.up)linkStatus(false);if (this.online) Net.listen(m.id, (n, a) => { if (this.last !== m.id) return; this.log[n] = a; this.pump(); }); clearTimeout(this.st); this.st = setTimeout(() => { this.ready = true; this.pump() || this.turn(); }, 1300); },
   /* ตายแล้วทายผู้ชนะ: ทายได้ครั้งเดียว ภายในเวลาจำกัด กันรอดูจนรู้ผล */
   hush2() { clearInterval(this.gt); $('gss').className = ''; $('gss').replaceChildren(); },
   askGuess() { const S = this.S, T = S.mode === 'team', up = S.units.map((u, i) => i).filter(i => S.units[i].hp > 0), ts = [...new Set(up.map(i => S.units[i].t))]; if (S.kind==='raid'||!this.online || this.guess || S.over || this.m.units.filter(q => !isBot(q.u)).length < 2 || (T ? ts.length < 2 : up.length < 2)) return; const box = $('gss'), hd = h('b', ''), t0 = performance.now(), tick = () => { const n = Math.ceil(GUESS.sec - (performance.now() - t0) / 1000); if (n <= 0 || this.over) return this.hush2(); hd.textContent = `ทายว่าใครชนะ ถูกได้ +${money(GUESS.coin)} (${n})`; }, L = T ? ts.sort().map(t => [t, TEAM[t].n, null]) : up.map(i => [i, S.units[i].n, S.units[i].ch]), r = h('div', 'gsr');
@@ -4488,7 +4500,7 @@ const Battle = { on: false, last: null,
     const act = this.log[this.n++], replayStart=performance.now(), pick = act.k === 's' && act.s === 0, live = V.U.map(v => [v.x, v.y]), gag = act.k === 'g', I0 = this.I; if (gag) { this.brain = null; if (I0) this.hold = { I: I0, turn: this.S.turn, me: act.to === this.me }; $('fire').classList.remove('dn', 'x'); } this.input(false, gag && !!I0 || pick && act.u === this.m.units[this.me]?.u); this.S.units.forEach((u, i) => { V.U[i].x = live[i][0]; V.U[i].y = live[i][1]; }); if (this.pend && act.k === 's' && act.u === this.pend.u) this.pend = null; const tl = applyAct(this.S, act); if (tl.noop) { this.turn(true); return true; } this.busy = true; $('wait').style.display = 'none'; [...HUD.chips].forEach(c => c.classList.remove('act'));
     V.play(tl, () => { if((pick||gag)&&this.turnAt)this.turnAt+=performance.now()-replayStart; this.busy = false; HUD.hp(); HUD.wind(this.S.wind); if(this.quitting)return; if (this.S.over) return this.finish(); if (gag) { V.follow = -1; V.look(this.S.cur); } if (!this.pump()) this.turn(pick || gag); }); return true; },
   /* ---------- เริ่มตา ---------- */
-  turn(same) { modeUI(this.S); Prank.paint();const S = this.S, i = S.cur, u = S.units[i]; if (!same || !this.turnAt) { this.turnAt = performance.now(); V.look(i); } HUD.hp(); HUD.wind(S.wind); V.wind = S.wind; if (i === this.me) { if (this.pend && this.pendTurn === S.turn) return this.send(this.pend); this.pend = null; $('wait').style.display = 'none'; if (!same) { if (!S.practice) { HUD.banner('ตาของคุณ!', '#26b34a'); SFX.turn(); if (u.ice) toast('โดนแช่แข็ง เดินไม่ได้ และกระสุนจะสลายกลางอากาศ', 'bad'); if (u.hex) toast('ติดคำสาป ตานี้ยิงแล้ว MISS ไม่มีดาเมจ', 'bad'); if (u.fly) toast('โดน GM เสกให้ลอย ขับไม่ได้ แต่ยิงได้ปกติ'); if (u.flip) toast('รถหงายท้องอยู่ กระสุนจะออกไปอีกทาง'); } } if (!this.resume(same)) this.begin(); } else { this.input(false); { const n = nameOf(S, i, this.me); $('wait').textContent = n ? `ตาของ ${n}` : 'ตาของคู่แข่ง'; } $('wait').style.display = ''; } },
+  turn(same) { modeUI(this.S); Prank.paint();const S = this.S, i = S.cur, u = S.units[i]; if (!same || !this.turnAt) { this.turnAt = performance.now(); V.look(i); } HUD.hp(); HUD.wind(S.wind); V.wind = S.wind; if (i === this.me) { if (this.pend && this.pendTurn === S.turn) return this.send(this.pend); this.pend = null; $('wait').style.display = 'none'; if (!same) { if (!S.practice) { HUD.banner('ตาของคุณ!', '#26b34a'); SFX.turn(); if (u.ice) toast('โดนแช่แข็ง เดินไม่ได้ กระสุนและไม้ตายจะสลายหมด', 'bad'); if (u.hex) toast('ติดคำสาป ตานี้ยิงแล้ว MISS ไม่มีดาเมจ', 'bad'); if (u.fly) toast('โดน GM เสกให้ลอย ขับไม่ได้ แต่ยิงได้ปกติ'); if (u.flip) toast('รถหงายท้องอยู่ กระสุนจะออกไปอีกทาง'); } } if (!this.resume(same)) this.begin(); } else { this.input(false); { const n = nameOf(S, i, this.me); $('wait').textContent = n ? `ตาของ ${n}` : 'ตาของคู่แข่ง'; } $('wait').style.display = ''; } },
   /* โดนคั่นด้วยคำสั่งแกล้ง: คนที่ไม่โดนเล่นต่อจากเดิมได้เลย คนที่โดนเริ่มจากตำแหน่งใหม่ แต่มุมและไอเทมที่เลือกยังอยู่ */
   resume(same) { const H = this.hold; this.hold = null; if (!same || !H || H.turn !== this.S.turn) return false; const I = H.I; if (H.me) { this.lastAng = I.ang; this.keep = { turn: H.turn, angle: I.ang, item: I.item === 'fuel' ? null : I.item, w: I.w, s: I.s }; return false; } I.ch = false; I.p = 0; I.held = $('ml').classList.contains('dn') ? -1 : $('mr').classList.contains('dn') ? 1 : 0; this.I = I; this.slots(); this.shots(); this.show(true); this.sync(); HUD.power(0); return true; },
   begin() { const u = this.S.units[this.me], C = CARS[u.c]; this.I = { u: { x: u.x, y: u.y, dir: u.dir, frozen: u.frozen, fly: u.fly, c: u.c, g: u.g }, mv: [], used: u.fu, fx: u.fx, s: this.lastS || 1, w: 0, item: null, p: 0, ch: false, ang: cl(this.lastAng, C.ang[0], C.ang[1]), held: 0, acc: 0 }; /* หลังเก็บกล่องกลางตา: คงของที่เลือกไว้ และขับต่อได้ถ้ายังกดปุ่มค้าง */ const K = this.keep; this.keep = null; if (K && K.turn === this.S.turn) { this.I.ang=K.angle; if (K.item && u.bag.includes(K.item)) { this.I.item = K.item; if (K.item === 'fan') { HUD.wind(-this.S.wind); V.wind = -this.S.wind; } } if (K.w && u.wp > 0) this.I.w = 1; if (K.s === 3 && u.ult >= 100) this.I.s = 3; this.I.held = $('ml').classList.contains('dn') ? -1 : $('mr').classList.contains('dn') ? 1 : 0; } if (u.frozen) toast('โดนแช่แข็ง ตานี้ขยับไม่ได้'); this.slots(); this.shots(); this.show(true); this.sync(); $('powm').style.display = this.lastPow ? '' : 'none'; $('powm').style.left = this.lastPow + '%'; HUD.power(0); },
